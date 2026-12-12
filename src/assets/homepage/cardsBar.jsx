@@ -6,8 +6,8 @@ import destinations from "./destinationsData";
 const palette = {
   navy: "#0E2C45",
   gold: "#B78E46",
-  pale: "#F6FBF8",
-  subtle: "#E6F0EC",
+  pale: "#FAF8F4",
+  subtle: "#F2EEE7",
 };
 
 function ArrowIcon({ diagonal = false, size = 18 }) {
@@ -125,10 +125,10 @@ const CardsBar = () => {
                 style={{ backgroundColor: palette.gold }}
               />
               <span
-                className="text-[11px] font-semibold uppercase tracking-[0.28em]"
+                className="text-[16px] font-bold uppercase tracking-[0.28em]"
                 style={{ color: palette.gold }}
               >
-                Explore com a AKS Tur
+                Explore com a AKSTur
               </span>
             </div>
             <h2
@@ -141,7 +141,7 @@ const CardsBar = () => {
               </span>
             </h2>
             <p
-              className="mt-5 max-w-xl text-[15px] leading-7 sm:text-base"
+              className="mt-5 max-w-xl text-[18px] leading-7 sm:text-base"
               style={{ color: `${palette.navy}B8` }}
             >
               Uma seleção de destinos para transformar sua próxima viagem em uma

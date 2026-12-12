@@ -1,24 +1,28 @@
 /* AKS Tur — navegação editorial. Não depende do navbar.css anterior. */
 .aks-header {
-  --aks-navy: #0e2c45;
+  --aks-navy: #b78e46;
   --aks-gold: #b78e46;
-  --aks-pale: #f6fbf8;
-  --aks-subtle: #e6f0ec;
+  --aks-pale: #0e2c45;
+  --aks-subtle: #f2eee7;
+
   position: fixed;
   z-index: 1000;
   inset: 0 0 auto;
-  background: rgba(246, 251, 248, 0.95);
+  background: var(--aks-pale);
   color: var(--aks-navy);
   border-bottom: 1px solid rgba(14, 44, 69, 0.1);
+
   transition:
     background 0.3s ease,
     box-shadow 0.3s ease;
+
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
 }
+
 .aks-header--scrolled,
 .aks-header--open {
-  background: rgba(246, 251, 248, 0.985);
+  background: var(--aks-pale);
   box-shadow: 0 12px 40px rgba(14, 44, 69, 0.075);
 }
 .aks-header__hairline {
@@ -64,10 +68,10 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: 0.025em;
-  color: rgba(14, 44, 69, 0.76);
+  color: rgba(255, 255, 255, 0.76);
   text-decoration: none;
   transition: color 0.2s ease;
 }
