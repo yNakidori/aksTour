@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   signInWithEmailAndPassword,
   sendPasswordResetEmail,
@@ -9,417 +9,429 @@ import swiss from "../assets/images/swiss.jpg";
 import Navbar from "../assets/navbar";
 import Footer from "../assets/footer";
 
-const API_KEY = "ZhQzWiPCEQ7WZBr8VoPrwy6QRdNP7pvuRXydUyZd4w5kRBC6MnkVmb8f";
-const QUERY = "turism";
+const iconPaths = {
+  mail: "M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm-2 2 10 6 10-6",
+  lock: "M7 11V7a5 5 0 0 1 10 0v4M5 11h14a2 2 0 0 1 2 2v7H3v-7a2 2 0 0 1 2-2Zm7 4v2",
+  eye: "M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Zm10 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z",
+  eyeOff:
+    "m3 3 18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M5.1 6.9A14 14 0 0 0 2 12s3.5 7 10 7a11 11 0 0 0 3-.4M9.8 5.3A11 11 0 0 1 12 5c6.5 0 10 7 10 7a16 16 0 0 1-2.8 3.8",
+  arrow: "M4 12h15m-6-6 6 6-6 6",
+  close: "m6 6 12 12M18 6 6 18",
+  check: "m5 12 4 4L19 6",
+  alert:
+    "M12 9v4m0 4h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z",
+};
 
-const Login = () => {
+function Icon({ name, className = "h-5 w-5" }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d={iconPaths[name]} />
+    </svg>
+  );
+}
+
+const focusClass =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#926E2F]";
+
+const inputClass =
+  "block min-h-[54px] w-full rounded-none border border-[#DCD4C8] bg-[#FAF8F4] py-3 pl-12 pr-4 text-sm text-[#0E2C45] placeholder:text-[#73828C] outline-none transition-colors hover:border-[#B78E46]/60 focus:border-[#926E2F] focus:ring-2 focus:ring-[#B78E46]/20 disabled:cursor-not-allowed disabled:opacity-60";
+
+const primaryClass =
+  "inline-flex min-h-[52px] items-center justify-center gap-3 rounded-none border border-[#0E2C45] bg-[#0E2C45] px-5 py-3 text-sm font-semibold text-[#FAF8F4] transition-colors hover:border-[#234761] hover:bg-[#234761] disabled:cursor-wait disabled:opacity-60 " +
+  focusClass;
+
+function Spinner() {
+  return (
+    <span
+      className="h-4 w-4 shrink-0 rounded-full border-2 border-current border-r-transparent motion-safe:animate-spin"
+      aria-hidden="true"
+    />
+  );
+}
+
+function Feedback({ error, children }) {
+  return (
+    <div
+      role={error ? "alert" : "status"}
+      className={`flex items-start gap-3 border px-4 py-3 text-sm leading-relaxed ${
+        error
+          ? "border-[#A33B35]/25 bg-[#FFF7F4] text-[#913C35]"
+          : "border-[#7C9E87]/40 bg-[#F4FAF5] text-[#346049]"
+      }`}
+    >
+      <Icon
+        name={error ? "alert" : "check"}
+        className="mt-0.5 h-4 w-4 shrink-0"
+      />
+      <span>{children}</span>
+    </div>
+  );
+}
+
+export default function Login() {
+  const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState(null);
-  const [resetEmail, setResetEmail] = useState("");
-  const [resetMessage, setResetMessage] = useState(null);
-  const [backgroundImage, setBackgroundImage] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [showResetModal, setShowResetModal] = useState(false);
-  const [isResetLoading, setIsResetLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
-  const navigate = useNavigate();
+  const [showResetModal, setShowResetModal] = useState(false);
+  const [resetEmail, setResetEmail] = useState("");
+  const [resetMessage, setResetMessage] = useState(null);
+  const [isResetLoading, setIsResetLoading] = useState(false);
+  const resetDialogRef = useRef(null);
 
   useEffect(() => {
-    const fetchBackgroundImage = async () => {
-      try {
-        const response = await fetch(
-          `https://api.pexels.com/v1/search?query=${QUERY}&per_page=1`,
-          {
-            headers: { Authorization: API_KEY },
-          }
-        );
-        const data = await response.json();
-        if (data.photos.length > 0) {
-          setBackgroundImage(data.photos[0].src.large2x);
-        }
-      } catch (error) {
-        console.log("Erro ao buscar imagem do Pexels:", error);
-      }
+    const previousTitle = document.title;
+    document.title = "Acesso administrativo | AKS Vistos e Viagens";
+    return () => {
+      document.title = previousTitle;
     };
-
-    fetchBackgroundImage();
   }, []);
 
-  const handleLogin = async (e) => {
-    e.preventDefault();
+  useEffect(() => {
+    const dialog = resetDialogRef.current;
+    if (!dialog) return;
+
+    if (showResetModal && !dialog.open) {
+      dialog.showModal();
+    } else if (!showResetModal && dialog.open) {
+      dialog.close();
+    }
+  }, [showResetModal]);
+
+  async function handleLogin(event) {
+    event.preventDefault();
+    if (isLoading) return;
     setError(null);
     setIsLoading(true);
 
     try {
-      await signInWithEmailAndPassword(auth, email, password);
+      await signInWithEmailAndPassword(auth, email.trim(), password);
       navigate("/admin");
-    } catch (error) {
-      setError("Email ou senha incorretos. Tente novamente.");
+    } catch {
+      setError("E-mail ou senha incorretos. Tente novamente.");
     } finally {
       setIsLoading(false);
     }
-  };
+  }
 
-  const handleResetPassword = async (e) => {
-    e.preventDefault();
+  function openResetModal() {
+    setResetEmail(email.trim());
+    setResetMessage(null);
+    setShowResetModal(true);
+  }
+
+  function closeResetModal() {
+    if (isResetLoading) return;
+    setShowResetModal(false);
+    setResetMessage(null);
+  }
+
+  async function handleResetPassword(event) {
+    event.preventDefault();
+    if (isResetLoading) return;
     setIsResetLoading(true);
     setResetMessage(null);
 
     try {
-      await sendPasswordResetEmail(auth, resetEmail);
-      setResetMessage("Email de redefinição enviado com sucesso!");
-      setTimeout(() => {
-        setShowResetModal(false);
-        setResetEmail("");
-        setResetMessage(null);
-      }, 2000);
+      await sendPasswordResetEmail(auth, resetEmail.trim());
+      setResetMessage({
+        error: false,
+        text: "Se houver uma conta associada a este e-mail, você receberá as instruções para redefinir a senha.",
+      });
     } catch (error) {
-      setResetMessage("Erro ao enviar email. Verifique o endereço.");
+      // Não revele se um endereço específico está cadastrado.
+      if (error?.code === "auth/user-not-found") {
+        setResetMessage({
+          error: false,
+          text: "Se houver uma conta associada a este e-mail, você receberá as instruções para redefinir a senha.",
+        });
+      } else {
+        setResetMessage({
+          error: true,
+          text: "Não foi possível enviar a solicitação. Verifique o endereço e tente novamente.",
+        });
+      }
     } finally {
       setIsResetLoading(false);
     }
-  };
+  }
 
   return (
-    <div
-      className="min-h-screen flex flex-col bg-gradient-to-br from-blue-900 via-purple-900 to-indigo-900"
-      style={{
-        backgroundImage: `linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url(${swiss})`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-      }}
-    >
+    <div className="flex min-h-screen flex-col bg-[#FAF8F4] text-[#0E2C45]">
       <Navbar />
 
-      <div className="flex flex-1 items-center justify-center px-4 py-8">
-        <div className="w-full max-w-6xl">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 h-auto lg:h-[700px]">
-            {/* Seção do formulário */}
-            <div className="flex items-center justify-center">
-              <div className="w-full max-w-md bg-white/10 backdrop-blur-lg rounded-3xl p-8 lg:p-12 shadow-2xl border border-white/20">
-                <div className="text-center mb-8">
-                  <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full mb-4">
-                    <svg
-                      className="w-8 h-8 text-white"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
-                      />
-                    </svg>
-                  </div>
-                  <h2 className="text-3xl lg:text-4xl font-bold text-white mb-2">
-                    Bem-vindo de volta
-                  </h2>
-                  <p className="text-blue-200">
-                    Acesse seu painel administrativo
+      <main className="flex flex-1 items-center justify-center px-5 pb-12 pt-[112px] sm:px-8 sm:pb-16 min-[900px]:pt-[132px]">
+        <div className="grid w-full max-w-[1120px] overflow-hidden border border-[#B78E46]/30 bg-white shadow-[0_18px_50px_rgba(14,44,69,0.06)] lg:min-h-[570px] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.03fr)]">
+          <section className="flex min-w-0 flex-col justify-center p-7 sm:p-12 lg:px-14 lg:py-12">
+            <div className="mx-auto w-full max-w-[400px]">
+              <div className="mb-9">
+                <div className="mb-5 flex items-center gap-3">
+                  <span
+                    className="h-px w-8 shrink-0 bg-[#B78E46]"
+                    aria-hidden="true"
+                  />
+                  <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#926E2F]">
+                    AKS Vistos e Viagens
                   </p>
                 </div>
+                <h1 className="font-serif text-[34px] font-normal leading-[1.12] tracking-tight text-[#0E2C45] sm:text-[42px]">
+                  Bem-vindo de volta.
+                </h1>
+                <p className="mt-3 text-sm leading-relaxed text-[#526473]">
+                  Entre na sua conta para acessar o painel administrativo.
+                </p>
+              </div>
 
-                <form onSubmit={handleLogin} className="space-y-6">
+              <form onSubmit={handleLogin} className="grid gap-5">
+                <div>
+                  <label
+                    htmlFor="aks-login-email"
+                    className="mb-2 block text-sm font-semibold text-[#0E2C45]"
+                  >
+                    E-mail
+                  </label>
                   <div className="relative">
-                    <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                      <svg
-                        className="w-5 h-5 text-gray-400"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"
-                        />
-                      </svg>
-                    </div>
+                    <span className="pointer-events-none absolute inset-y-0 left-4 flex items-center text-[#926E2F]">
+                      <Icon name="mail" className="h-[19px] w-[19px]" />
+                    </span>
                     <input
+                      id="aks-login-email"
+                      name="email"
                       type="email"
+                      autoComplete="username"
+                      autoCapitalize="none"
+                      spellCheck={false}
+                      placeholder="Seu e-mail"
                       value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      className="w-full pl-12 pr-4 py-4 bg-white/10 border border-white/20 rounded-2xl text-white placeholder-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
-                      placeholder="Email"
+                      onChange={(event) => {
+                        setEmail(event.target.value);
+                        setError(null);
+                      }}
+                      className={inputClass}
+                      disabled={isLoading}
                       required
                     />
                   </div>
+                </div>
 
+                <div>
+                  <label
+                    htmlFor="aks-login-password"
+                    className="mb-2 block text-sm font-semibold text-[#0E2C45]"
+                  >
+                    Senha
+                  </label>
                   <div className="relative">
-                    <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                      <svg
-                        className="w-5 h-5 text-gray-400"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
-                        />
-                      </svg>
-                    </div>
+                    <span className="pointer-events-none absolute inset-y-0 left-4 flex items-center text-[#926E2F]">
+                      <Icon name="lock" className="h-[19px] w-[19px]" />
+                    </span>
                     <input
+                      id="aks-login-password"
+                      name="password"
                       type={showPassword ? "text" : "password"}
+                      autoComplete="current-password"
+                      placeholder="Sua senha"
                       value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      className="w-full pl-12 pr-12 py-4 bg-white/10 border border-white/20 rounded-2xl text-white placeholder-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
-                      placeholder="Senha"
+                      onChange={(event) => {
+                        setPassword(event.target.value);
+                        setError(null);
+                      }}
+                      className={`${inputClass} !pr-14`}
+                      disabled={isLoading}
                       required
                     />
                     <button
                       type="button"
-                      onClick={() => setShowPassword(!showPassword)}
-                      className="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-white transition-colors"
+                      aria-label={
+                        showPassword ? "Ocultar senha" : "Mostrar senha"
+                      }
+                      aria-controls="aks-login-password"
+                      aria-pressed={showPassword}
+                      onClick={() => setShowPassword((previous) => !previous)}
+                      className={`absolute inset-y-0 right-0 flex w-12 items-center justify-center text-[#526473] transition-colors hover:text-[#926E2F] ${focusClass}`}
                     >
-                      {showPassword ? (
-                        <svg
-                          className="w-5 h-5"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.878 9.878L3 3m6.878 6.878L21 21"
-                          />
-                        </svg>
-                      ) : (
-                        <svg
-                          className="w-5 h-5"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
-                          />
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
-                          />
-                        </svg>
-                      )}
+                      <Icon name={showPassword ? "eyeOff" : "eye"} />
                     </button>
                   </div>
-
-                  <button
-                    type="submit"
-                    disabled={isLoading}
-                    className="w-full bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white py-4 rounded-2xl text-lg font-semibold transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none shadow-lg"
-                  >
-                    {isLoading ? (
-                      <div className="flex items-center justify-center">
-                        <svg
-                          className="animate-spin -ml-1 mr-3 h-5 w-5 text-white"
-                          xmlns="http://www.w3.org/2000/svg"
-                          fill="none"
-                          viewBox="0 0 24 24"
-                        >
-                          <circle
-                            className="opacity-25"
-                            cx="12"
-                            cy="12"
-                            r="10"
-                            stroke="currentColor"
-                            strokeWidth="4"
-                          ></circle>
-                          <path
-                            className="opacity-75"
-                            fill="currentColor"
-                            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                          ></path>
-                        </svg>
-                        Entrando...
-                      </div>
-                    ) : (
-                      "Entrar"
-                    )}
-                  </button>
-
-                  {error && (
-                    <div className="bg-red-500/20 border border-red-500/50 rounded-xl p-4 text-red-200 text-center">
-                      {error}
-                    </div>
-                  )}
-                </form>
-
-                <div className="mt-6 text-center">
-                  <button
-                    onClick={() => setShowResetModal(true)}
-                    className="text-blue-300 hover:text-white transition-colors underline"
-                  >
-                    Esqueceu sua senha?
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            {/* Seção da imagem com chamada */}
-            <div className="hidden lg:flex items-center justify-center">
-              <div
-                className="w-full h-full bg-cover bg-center rounded-3xl relative overflow-hidden shadow-2xl"
-                style={{
-                  backgroundImage: `url(${backgroundImage})`,
-                }}
-              >
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-                <div className="absolute bottom-0 left-0 right-0 p-12">
-                  <div className="text-white">
-                    <h2 className="text-4xl lg:text-5xl font-bold mb-6">
-                      Gerencie suas viagens
-                    </h2>
-                    <p className="text-xl text-gray-200 mb-8">
-                      Tenha controle total sobre ofertas, destinos e
-                      experiências únicas para seus clientes.
-                    </p>
-                    <div className="flex items-center space-x-4 text-blue-300">
-                      <div className="flex items-center">
-                        <svg
-                          className="w-5 h-5 mr-2"
-                          fill="currentColor"
-                          viewBox="0 0 20 20"
-                        >
-                          <path
-                            fillRule="evenodd"
-                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                            clipRule="evenodd"
-                          />
-                        </svg>
-                        Painel Administrativo
-                      </div>
-                      <div className="flex items-center">
-                        <svg
-                          className="w-5 h-5 mr-2"
-                          fill="currentColor"
-                          viewBox="0 0 20 20"
-                        >
-                          <path
-                            fillRule="evenodd"
-                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                            clipRule="evenodd"
-                          />
-                        </svg>
-                        Gestão Completa
-                      </div>
-                    </div>
+                  <div className="mt-3 flex justify-end">
+                    <button
+                      type="button"
+                      disabled={isLoading}
+                      onClick={openResetModal}
+                      className={`text-xs font-semibold text-[#76591F] underline decoration-[#B78E46]/50 underline-offset-4 transition-colors hover:text-[#0E2C45] disabled:opacity-60 ${focusClass}`}
+                    >
+                      Esqueceu sua senha?
+                    </button>
                   </div>
                 </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
 
-      {/* Modal de Reset de Senha */}
-      {showResetModal && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 px-4">
-          <div className="bg-white/10 backdrop-blur-lg rounded-3xl p-8 max-w-md w-full shadow-2xl border border-white/20">
-            <div className="text-center mb-6">
-              <div className="inline-flex items-center justify-center w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full mb-4">
-                <svg
-                  className="w-6 h-6 text-white"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                  />
-                </svg>
-              </div>
-              <h3 className="text-2xl font-bold text-white mb-2">
-                Redefinir Senha
-              </h3>
-              <p className="text-blue-200">
-                Digite seu email para receber o link de redefinição
-              </p>
-            </div>
+                {error && <Feedback error>{error}</Feedback>}
 
-            <form onSubmit={handleResetPassword} className="space-y-6">
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                  <svg
-                    className="w-5 h-5 text-gray-400"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"
-                    />
-                  </svg>
-                </div>
-                <input
-                  type="email"
-                  value={resetEmail}
-                  onChange={(e) => setResetEmail(e.target.value)}
-                  className="w-full pl-12 pr-4 py-4 bg-white/10 border border-white/20 rounded-2xl text-white placeholder-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
-                  placeholder="Seu email"
-                  required
-                />
-              </div>
-
-              <div className="flex space-x-3">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setShowResetModal(false);
-                    setResetEmail("");
-                    setResetMessage(null);
-                  }}
-                  className="flex-1 bg-gray-600/50 hover:bg-gray-600/70 text-white py-3 rounded-2xl font-semibold transition-all duration-300"
-                >
-                  Cancelar
-                </button>
                 <button
                   type="submit"
-                  disabled={isResetLoading}
-                  className="flex-1 bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white py-3 rounded-2xl font-semibold transition-all duration-300 disabled:opacity-50"
+                  className={`${primaryClass} mt-1 w-full`}
+                  disabled={isLoading}
                 >
-                  {isResetLoading ? "Enviando..." : "Enviar"}
+                  {isLoading ? (
+                    <>
+                      <Spinner /> Entrando...
+                    </>
+                  ) : (
+                    <>
+                      Acessar painel{" "}
+                      <Icon name="arrow" className="h-[18px] w-[18px]" />
+                    </>
+                  )}
                 </button>
-              </div>
+              </form>
+            </div>
+          </section>
 
-              {resetMessage && (
-                <div
-                  className={`${
-                    resetMessage.includes("sucesso")
-                      ? "bg-green-500/20 border-green-500/50 text-green-200"
-                      : "bg-red-500/20 border-red-500/50 text-red-200"
-                  } border rounded-xl p-4 text-center`}
-                >
-                  {resetMessage}
-                </div>
-              )}
-            </form>
-          </div>
+          <aside className="relative hidden min-h-full overflow-hidden bg-[#0E2C45] lg:block">
+            <img
+              src={swiss}
+              alt=""
+              className="absolute inset-0 h-full w-full object-cover object-center"
+            />
+            <div
+              className="absolute inset-0 bg-gradient-to-t from-[#0E2C45]/95 via-[#0E2C45]/15 to-[#0E2C45]/10"
+              aria-hidden="true"
+            />
+            <div className="absolute inset-x-0 bottom-0 p-9 text-[#FAF8F4] xl:p-12">
+              <span
+                className="mb-4 block h-px w-12 bg-[#D4B477]"
+                aria-hidden="true"
+              />
+              <p className="font-serif text-3xl font-normal leading-tight xl:text-4xl">
+                AKS Vistos e Viagens
+              </p>
+              <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#F2EEE7]">
+                Gerencie seus serviços, destinos e publicações em um só lugar.
+              </p>
+            </div>
+          </aside>
         </div>
-      )}
+      </main>
+
+      <dialog
+        ref={resetDialogRef}
+        aria-labelledby="aks-reset-title"
+        aria-describedby="aks-reset-description"
+        onCancel={(event) => {
+          event.preventDefault();
+          closeResetModal();
+        }}
+        onClose={() => setShowResetModal(false)}
+        className="fixed inset-0 m-auto max-h-[calc(100dvh_-_2rem)] w-[calc(100%_-_2rem)] max-w-[460px] overflow-y-auto rounded-none border border-[#B78E46]/40 bg-[#FAF8F4] p-0 text-[#0E2C45] shadow-2xl backdrop:bg-[#0E2C45]/65 backdrop:backdrop-blur-sm"
+      >
+        <section className="p-6 sm:p-9">
+          <div className="mb-6 flex items-start justify-between gap-4">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center border border-[#B78E46]/40 bg-[#F2EEE7] text-[#926E2F]">
+              <Icon name="mail" />
+            </span>
+            <button
+              type="button"
+              aria-label="Fechar recuperação de senha"
+              disabled={isResetLoading}
+              onClick={closeResetModal}
+              className={`flex h-10 w-10 shrink-0 items-center justify-center text-[#526473] hover:bg-[#F2EEE7] disabled:opacity-50 ${focusClass}`}
+            >
+              <Icon name="close" />
+            </button>
+          </div>
+
+          <h2
+            id="aks-reset-title"
+            className="font-serif text-3xl font-normal leading-tight"
+          >
+            Redefinir senha
+          </h2>
+          <p
+            id="aks-reset-description"
+            className="mb-6 mt-3 text-sm leading-relaxed text-[#526473]"
+          >
+            Informe o e-mail da sua conta para receber as instruções de
+            recuperação.
+          </p>
+
+          <form onSubmit={handleResetPassword} className="grid gap-4">
+            <div>
+              <label
+                htmlFor="aks-reset-email"
+                className="mb-2 block text-sm font-semibold"
+              >
+                E-mail
+              </label>
+              <div className="relative">
+                <span className="pointer-events-none absolute inset-y-0 left-4 flex items-center text-[#926E2F]">
+                  <Icon name="mail" className="h-[19px] w-[19px]" />
+                </span>
+                <input
+                  id="aks-reset-email"
+                  type="email"
+                  name="resetEmail"
+                  autoComplete="email"
+                  autoCapitalize="none"
+                  placeholder="Seu e-mail"
+                  value={resetEmail}
+                  onChange={(event) => {
+                    setResetEmail(event.target.value);
+                    setResetMessage(null);
+                  }}
+                  className={`${inputClass} !bg-white`}
+                  disabled={isResetLoading}
+                  required
+                  autoFocus
+                />
+              </div>
+            </div>
+
+            {resetMessage && (
+              <Feedback error={resetMessage.error}>
+                {resetMessage.text}
+              </Feedback>
+            )}
+
+            <div className="mt-2 flex flex-wrap gap-3">
+              <button
+                type="button"
+                disabled={isResetLoading}
+                onClick={closeResetModal}
+                className={`min-h-[52px] flex-1 border border-[#DCD4C8] bg-white px-4 text-sm font-semibold text-[#0E2C45] transition-colors hover:bg-[#F2EEE7] disabled:opacity-50 ${focusClass}`}
+              >
+                Cancelar
+              </button>
+              <button
+                type="submit"
+                disabled={isResetLoading}
+                className={`${primaryClass} flex-1`}
+              >
+                {isResetLoading ? (
+                  <>
+                    <Spinner /> Enviando...
+                  </>
+                ) : (
+                  "Enviar link"
+                )}
+              </button>
+            </div>
+          </form>
+        </section>
+      </dialog>
 
       <Footer />
     </div>
   );
-};
-
-export default Login;
+}
