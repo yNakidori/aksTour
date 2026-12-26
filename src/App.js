@@ -1,167 +1,27 @@
 import "./App.css";
 import { useRef } from "react";
 import Navbar from "./assets/navbar";
-import Banner from "./assets/images/New_Banner.png";
+import VisaHero from "./assets/images/visa-hero.jpg";
 import CardsBar from "./assets/homepage/cardsBar";
-import AccommodationList from "./assets/admin/AccommodationList";
-import Savan from "./assets/homepage/savan";
-import EuroTuor from "./assets/homepage/euroTuor";
-import Featured from "./assets/homepage/featured";
-import Companys from "./assets/homepage/companys";
-import Clients from "./assets/homepage/clients";
 import Footer from "./assets/footer";
-import VistoAmericano from "./assets/images/Visto_Americano.png";
 import WhatsAppAssistant from "./assets/generic/WhatsAppAssistant";
 import CookieConsentBanner from "./assets/generic/CookieConsentBanner";
+import TravelDocsExplorer from "./assets/generic/TraveldocExplorer";
+import ServicesSection from "./assets/generic/ServicesSection";
 
 const palette = {
   navy: "#0E2C45",
   gold: "#B78E46",
-  pale: "#F6FBF8",
-  subtle: "#E6F0EC",
+  pale: "#FAF8F4",
+  subtle: "#F2EEE7",
 };
-
-// const services = [
-//   {
-//     title: "Emissão de Visto",
-//     description:
-//       "Cuidamos de todo o processo de solicitação do seu visto, do início ao fim. Você envia os documentos e nós lidamos com toda a burocracia junto ao consulado — rápido, seguro e sem complicações.",
-//     icon: "📄",
-//     featured: true,
-//   },
-//   {
-//     title: "Análise de Documentos",
-//     description:
-//       "Revisamos todos os seus documentos com atenção aos mínimos detalhes, garantindo que sua solicitação seja enviada sem erros ou pendências.",
-//     icon: "🔍",
-//   },
-//   {
-//     title: "Preenchimento de Formulários",
-//     description:
-//       "Nossa equipe preenche todos os formulários consulares com precisão e conformidade, eliminando o risco de erros que possam atrasar ou inviabilizar seu visto.",
-//     icon: "📝",
-//   },
-//   {
-//     title: "Agendamento de Entrevista",
-//     description:
-//       "Cuidamos de todo o processo de agendamento junto ao consulado, economizando seu tempo e evitando complicações na marcação.",
-//     icon: "📅",
-//   },
-//   {
-//     title: "Acompanhamento do Processo",
-//     description:
-//       "Monitoramos cada etapa da sua solicitação e mantemos você informado até a aprovação final do visto.",
-//     icon: "📡",
-//   },
-//   {
-//     title: "Seguro Viagem",
-//     description:
-//       "Viaje com tranquilidade e segurança. Nossos seguros oferecem cobertura completa contra imprevistos, garantindo suporte onde quer que você esteja.",
-//     icon: "🛡️",
-//   },
-// ];
-
-// const guarantees = [
-//   {
-//     title: "Contrato direto, sem intermediários",
-//     description:
-//       "Você fecha um contrato de prestação de serviços diretamente com nossa empresa, com CNPJ e responsáveis identificados — sem risco de intermediários ou sócios fantasmas.",
-//   },
-//   {
-//     title: "Processo transparente do início ao fim",
-//     description:
-//       "Todos os pedidos são cadastrados no seu próprio nome, e-mail e telefone. Você acompanha cada movimentação diretamente com o consulado, sem depender só da nossa palavra.",
-//   },
-//   {
-//     title: "Você só descansa e aguarda",
-//     description:
-//       "Cuidamos de toda a parte burocrática enquanto você foca na sua viagem. Em alguns casos, pode ser necessária sua presença apenas no dia da entrevista.",
-//   },
-//   {
-//     title: "Custo proporcional ao valor da viagem",
-//     description:
-//       "O investimento na assessoria costuma representar uma fração pequena do custo total da sua viagem — um valor justo perto da tranquilidade que você ganha.",
-//   },
-// ];
-
-// const visaCountries = [
-//   {
-//     flag: "🇺🇸",
-//     title: "Visto Americano",
-//     description:
-//       "Assessoria completa para visto de turismo, negócios ou trabalho, incluindo preenchimento do formulário DS-160 e preparação para a entrevista.",
-//   },
-//   {
-//     flag: "🇨🇦",
-//     title: "Visto Canadense",
-//     description:
-//       "Cuidamos da sua solicitação de eTA ou visto de visitante, com orientação sobre documentos e requisitos específicos do Canadá.",
-//   },
-//   {
-//     flag: "🇦🇺",
-//     title: "Visto Australiano",
-//     description:
-//       "Assessoria para eVisitor e demais categorias de visto, com acompanhamento de todo o processo junto às autoridades australianas.",
-//   },
-//   {
-//     flag: "🇬🇧",
-//     title: "Reino Unido",
-//     description:
-//       "Suporte na solicitação do Standard Visitor Visa e outras categorias, com revisão detalhada da documentação exigida.",
-//   },
-//   {
-//     flag: "🇨🇳",
-//     title: "China",
-//     description:
-//       "Orientação completa para visto de turismo ou negócios na China, incluindo carta convite e demais exigências consulares.",
-//   },
-//   {
-//     flag: "🌍",
-//     title: "Outros Vistos",
-//     description:
-//       "Atendemos solicitações para outros destinos não listados aqui. Fale com a gente e receba uma avaliação personalizada do seu caso.",
-//   },
-// ];
-
-// const faqs = [
-//   {
-//     question: "Quais documentos são necessários para solicitar o visto?",
-//     answer:
-//       "A lista varia conforme o país e o tipo de visto, mas em geral inclui passaporte válido, formulário preenchido, fotos recentes, comprovante de pagamento das taxas consulares, comprovante de renda e comprovante de residência. Após a análise do seu caso, enviamos uma lista detalhada e personalizada.",
-//   },
-//   {
-//     question: "Como funciona o pagamento das taxas consulares?",
-//     answer:
-//       "As taxas consulares são pagas diretamente ao consulado do país de destino, por boleto ou cartão, conforme as regras de cada um. Nossa equipe orienta exatamente como e quando fazer esse pagamento.",
-//   },
-//   {
-//     question: "Vocês garantem a aprovação do visto?",
-//     answer:
-//       "A decisão final é sempre do consulado. O que garantimos é um processo revisado com atenção, sem erros de preenchimento ou documentação, o que aumenta significativamente as chances de aprovação.",
-//   },
-//   {
-//     question: "O que acontece se o visto for negado?",
-//     answer:
-//       "Analisamos o motivo da negativa junto com você e orientamos os próximos passos, incluindo a possibilidade de um novo pedido com o processo ajustado.",
-//   },
-//   {
-//     question: "Vocês ajudam com vistos de estudante e de trabalho?",
-//     answer:
-//       "Sim. Além do visto de turismo, também prestamos assessoria para vistos de estudo, trabalho e nômade digital, sempre com acompanhamento especializado por tipo de solicitação.",
-//   },
-// ];
 
 function App() {
   const assistantRef = useRef(null);
-  // const [openFaq, setOpenFaq] = useState(null);
 
   const openChat = () => {
     assistantRef.current?.openChat();
   };
-
-  // const toggleFaq = (index) => {
-  //   setOpenFaq((prev) => (prev === index ? null : index));
-  // };
 
   return (
     <div
@@ -171,341 +31,326 @@ function App() {
       <Navbar />
 
       {/* Banner principal */}
-      <section className="w-full overflow-hidden bg-white">
-        <img
-          src={Banner}
-          alt="Vistos e Passaportes — Assessoria especializada"
-          className="w-full h-auto block"
-        />
+      <section
+        className="w-full overflow-hidden pt-[75px] min-[900px]:pt-[87px]"
+        style={{ backgroundColor: palette.pale }}
+      >
+        <div className="relative isolate w-full overflow-hidden">
+          {/* Fotografia */}
+          <div className="absolute inset-0" aria-hidden="true">
+            <img
+              src={VisaHero}
+              alt=""
+              fetchPriority="high"
+              className="absolute right-0 top-0 h-full w-full object-cover object-center md:w-[78%]"
+            />
+
+            {/* Integração da fotografia com o fundo */}
+            <div
+              className="absolute inset-0 hidden md:block"
+              style={{
+                background: `linear-gradient(
+                  90deg,
+                  #FAF8F4 0%,
+                  #FAF8F4 24%,
+                  rgba(250, 248, 244, 0.97) 32%,
+                  rgba(250, 248, 244, 0.80) 40%,
+                  rgba(250, 248, 244, 0.35) 53%,
+                  rgba(250, 248, 244, 0) 72%
+                )`,
+              }}
+            />
+
+            {/* Degradê para dispositivos móveis */}
+            <div
+              className="absolute inset-0 md:hidden"
+              style={{
+                background: `linear-gradient(
+                  0deg,
+                  #FAF8F4 0%,
+                  rgba(250, 248, 244, 0.98) 25%,
+                  rgba(250, 248, 244, 0.85) 45%,
+                  rgba(250, 248, 244, 0.10) 80%
+                )`,
+              }}
+            />
+          </div>
+
+          {/* Conteúdo institucional */}
+          <div className="relative mx-auto flex min-h-[480px] max-w-7xl items-end px-6 pb-10 pt-48 md:min-h-[440px] md:items-center md:py-16 lg:min-h-[480px] xl:min-h-[540px]">
+            <div className="w-full max-w-[620px]">
+              {/* Identificação */}
+              <div className="flex items-center gap-3">
+                <span className="h-px w-10 bg-[#B78E46]" aria-hidden="true" />
+
+                <span className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#926E2F]">
+                  Seu próximo destino
+                </span>
+              </div>
+
+              {/* Título */}
+              <h1 className="mt-6 font-serif text-[clamp(2.8rem,5vw,5.5rem)] font-normal leading-[0.98] tracking-[-0.045em] text-[#0E2C45]">
+                <span className="block whitespace-nowrap">
+                  AKS <span className="text-[#B78E46]">Vistos</span>
+                </span>
+
+                <span className="block whitespace-nowrap">
+                  <span className="text-[#B78E46]">&</span> Viagens
+                </span>
+              </h1>
+
+              {/* Texto institucional */}
+              <div className="mt-7 max-w-[420px] border-l border-[#B78E46] pl-5">
+                <p className="text-base leading-[1.8] text-[#0E2C45] md:text-lg">
+                  Seu próximo destino começa com um planejamento certo.
+                </p>
+
+                <p className="mt-3 text-sm leading-[1.8] text-[#0E2C45]/70">
+                  Assessoria especializada para vistos, passaportes e
+                  autorizações eletrônicas.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* Hero — Vistos e Passaportes */}
       <section
-        className="relative overflow-hidden px-6 py-10 md:py-16 lg:py-20"
-        style={{
-          background:
-            "linear-gradient(135deg, #F8FBFA 0%, #EEF5F2 55%, #F7F1E7 100%)",
-        }}
+        className="relative overflow-hidden"
+        style={{ backgroundColor: palette.pale }}
       >
-        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-          <div className="max-w-2xl">
-            <span
-              className="inline-flex items-center px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest border"
-              style={{
-                color: palette.gold,
-                backgroundColor: `${palette.gold}12`,
-                borderColor: `${palette.gold}35`,
-              }}
-            >
-              Vistos consulares e passaportes
-            </span>
+        <div
+          className="pointer-events-none absolute left-0 top-0 h-full w-1 bg-[#B78E46]/75"
+          aria-hidden="true"
+        />
 
-            <h1
-              className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.05] mt-6"
-              style={{ color: palette.navy }}
-            >
-              Sua documentação para viajar,
-              <span style={{ color: palette.gold }}> sem complicação.</span>
+        <div className="mx-auto grid max-w-7xl items-start gap-12 px-6 pb-14 pt-16 md:gap-16 md:pb-20 md:pt-24 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:gap-20">
+          <div className="lg:sticky lg:top-24">
+            <div className="flex items-center gap-3">
+              <span className="h-px w-9 bg-[#B78E46]" aria-hidden="true" />
+              <span className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#926E2F]">
+                AKS Vistos e viagens · Assessoria documental
+              </span>
+            </div>
+
+            <h1 className="mt-7 max-w-xl font-serif text-[clamp(2.7rem,5vw,4.85rem)] font-normal leading-[1.04] tracking-[-0.035em] text-[#0E2C45]">
+              Sua próxima viagem começa com{" "}
+              <em className="font-normal text-[#B78E46]">tranquilidade.</em>
             </h1>
 
-            <p
-              className="text-base md:text-lg leading-relaxed mt-6 max-w-xl"
-              style={{ color: `${palette.navy}aa` }}
-            >
-              Assessoria especializada para vistos, autorizações eletrônicas e
-              passaportes. Organizamos cada etapa para você viajar com mais
-              segurança e tranquilidade.
-            </p>
+            <div className="mt-7 max-w-md border-l border-[#B78E46]/65 pl-5">
+              <p className="text-base leading-[1.85] text-[#0E2C45]/70">
+                Assessoria para vistos, passaportes e autorizações eletrônicas.
+                Orientação clara e acompanhamento em cada etapa da sua
+                solicitação.
+              </p>
+            </div>
 
-            <div className="flex flex-wrap gap-3 mt-8">
+            <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-5">
               <button
+                type="button"
                 onClick={openChat}
-                className="px-6 py-3.5 rounded-xl font-bold text-sm transition-all duration-200 hover:opacity-90 shadow-lg"
-                style={{
-                  backgroundColor: palette.navy,
-                  color: "white",
-                  boxShadow: "0 10px 25px rgba(14,44,69,0.16)",
-                }}
+                className="group inline-flex min-h-12 items-center gap-5 bg-[#0E2C45] px-6 py-3.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#173E5D] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B78E46]"
               >
-                Falar com um especialista →
+                Falar com um especialista
+                <svg
+                  aria-hidden="true"
+                  className="h-4 w-4 text-[#B78E46] transition-transform group-hover:translate-x-1"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                >
+                  <path d="M5 12h14m-6-6 6 6-6 6" />
+                </svg>
               </button>
-
               <a
                 href="#visa-passports"
-                className="px-6 py-3.5 rounded-xl font-semibold text-sm border transition-all duration-200 hover:bg-white"
-                style={{
-                  color: palette.navy,
-                  borderColor: `${palette.navy}25`,
-                  backgroundColor: `${palette.pale}aa`,
-                }}
+                className="border-b border-[#B78E46] pb-1 text-sm font-semibold text-[#0E2C45] transition-colors hover:text-[#926E2F]"
               >
-                Ver serviços
+                Conhecer os serviços
               </a>
             </div>
 
-            <div className="flex flex-wrap gap-x-6 gap-y-2 mt-8 text-sm">
-              <span style={{ color: `${palette.navy}99` }}>
-                ✓ Atendimento personalizado
-              </span>
-              <span style={{ color: `${palette.navy}99` }}>
-                ✓ Análise de documentação
-              </span>
-              <span style={{ color: `${palette.navy}99` }}>
-                ✓ Acompanhamento do processo
-              </span>
-            </div>
-          </div>
-
-          {/* Visual claro da capa */}
-          <div className="relative min-h-[360px] md:min-h-[430px] flex items-center justify-center">
-            <div
-              className="absolute w-72 h-72 md:w-96 md:h-96 rounded-full blur-3xl opacity-60"
-              style={{ backgroundColor: `${palette.gold}22` }}
-            />
-
-            <div
-              className="relative w-full max-w-[500px] rounded-[32px] p-5 md:p-7 border"
-              style={{
-                backgroundColor: "rgba(255,255,255,0.78)",
-                borderColor: "rgba(14,44,69,0.10)",
-                boxShadow: "0 25px 60px rgba(14,44,69,0.12)",
-                backdropFilter: "blur(12px)",
-              }}
-            >
-              <div className="flex items-center justify-between mb-5">
-                <div>
-                  <p
-                    className="text-xs font-bold uppercase tracking-widest"
-                    style={{ color: palette.gold }}
-                  >
-                    VisaFast
-                  </p>
-                  <p
-                    className="text-sm font-semibold mt-1"
-                    style={{ color: palette.navy }}
-                  >
-                    Documentação de viagem
-                  </p>
-                </div>
-                <div
-                  className="w-11 h-11 rounded-full flex items-center justify-center border"
-                  style={{
-                    backgroundColor: `${palette.navy}08`,
-                    borderColor: `${palette.navy}12`,
-                  }}
-                >
-                  🌍
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div
-                  className="col-span-2 rounded-2xl p-5 md:p-6"
-                  style={{ backgroundColor: palette.navy }}
-                >
-                  <div className="flex items-center gap-4">
-                    <div
-                      className="w-16 h-20 rounded-lg flex items-center justify-center text-3xl border"
-                      style={{
-                        backgroundColor: "#F5EFE3",
-                        borderColor: `${palette.gold}55`,
-                      }}
-                    >
-                      📘
-                    </div>
-                    <div>
-                      <p
-                        className="text-xs uppercase tracking-wider"
-                        style={{ color: `${palette.pale}99` }}
-                      >
-                        Assessoria
-                      </p>
-                      <p
-                        className="text-xl md:text-2xl font-bold mt-1"
-                        style={{ color: palette.pale }}
-                      >
-                        Vistos & Passaportes
-                      </p>
-                      <p
-                        className="text-xs mt-2"
-                        style={{ color: `${palette.subtle}bb` }}
-                      >
-                        Do primeiro documento ao acompanhamento da solicitação.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                {[
-                  ["🇺🇸", "Vistos"],
-                  ["🛂", "Passaportes"],
-                  ["✈️", "Autorizações"],
-                  ["✓", "Documentos"],
-                ].map(([icon, label]) => (
-                  <div
-                    key={label}
-                    className="rounded-2xl p-4 border"
-                    style={{
-                      backgroundColor: "white",
-                      borderColor: `${palette.navy}10`,
-                    }}
-                  >
-                    <span className="text-xl">{icon}</span>
-                    <p
-                      className="text-sm font-semibold mt-2"
-                      style={{ color: palette.navy }}
-                    >
-                      {label}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Visto Americano - Processo */}
-        <div className="relative w-full max-w-7xl mx-auto px-6 py-10 md:py-16 lg:py-20">
-          <img
-            src={VistoAmericano}
-            alt="Etapas para aplicação do Visto Americano"
-            className="w-full h-auto rounded-3xl object-cover"
-          />
-        </div>
-      </section>
-
-      {/* Serviços de vistos e passaportes */}
-      <section
-        id="visa-passports"
-        className="py-16 md:py-20 px-6"
-        style={{ backgroundColor: palette.pale }}
-      >
-        <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-[0.8fr_1.7fr] gap-10 lg:gap-16 items-start">
-            <div className="lg:sticky lg:top-24">
-              <span
-                className="text-sm font-semibold uppercase tracking-widest"
-                style={{ color: palette.gold }}
-              >
-                Vistos & Passaportes
-              </span>
-              <h2
-                className="text-3xl md:text-4xl font-bold mt-3 leading-tight"
-                style={{ color: palette.navy }}
-              >
-                Encontre o serviço que você precisa
-              </h2>
-              <p
-                className="mt-4 leading-relaxed"
-                style={{ color: `${palette.navy}99` }}
-              >
-                Da renovação à primeira solicitação, cuidamos da organização dos
-                documentos e orientamos você em cada etapa.
-              </p>
-
-              <button
-                onClick={openChat}
-                className="mt-7 px-5 py-3 rounded-xl font-semibold text-sm transition-all duration-200 hover:opacity-90"
-                style={{
-                  backgroundColor: palette.gold,
-                  color: palette.navy,
-                }}
-              >
-                Consultar meu caso
-              </button>
-            </div>
-
-            <div className="grid sm:grid-cols-2 gap-4">
+            <div className="mt-12 grid max-w-md grid-cols-3 gap-3 border-t border-[#0E2C45]/15 pt-6">
               {[
-                {
-                  icon: "✦",
-                  title: "Primeiro Visto",
-                  description:
-                    "Assessoria para a primeira solicitação de visto, com orientação sobre documentos, preenchimento dos formulários e todas as etapas do processo.",
-                },
-                {
-                  icon: "↻",
-                  title: "Renovação",
-                  description:
-                    "Assessoria para renovação de documentos e vistos, com conferência da documentação necessária.",
-                },
-                {
-                  icon: "↗",
-                  title: "Nova Solicitação Pós-Negativa",
-                  description:
-                    "Orientação para uma nova solicitação após uma negativa, considerando os pontos que precisam ser ajustados.",
-                },
-                {
-                  icon: "🇪🇺",
-                  title: "eTA — União Europeia",
-                  description:
-                    "Autorização Eletrônica de Viagem para a União Europeia, válida por 5 anos, conforme as regras aplicáveis.",
-                },
-                {
-                  icon: "🇨🇦",
-                  title: "eTA — Canadá",
-                  description:
-                    "Assessoria para a autorização eletrônica do Canadá, válida por 5 anos, conforme os requisitos oficiais.",
-                },
-                {
-                  icon: "🇬🇧",
-                  title: "UK ETA",
-                  description:
-                    "Orientação para a autorização eletrônica de viagem do Reino Unido, válida por 2 anos, conforme as regras aplicáveis.",
-                },
-                {
-                  icon: "🛂",
-                  title: "Passaporte Brasileiro",
-                  description:
-                    "Suporte na solicitação de passaporte brasileiro, com orientação sobre documentos e etapas do processo.",
-                },
-              ].map((item) => (
-                <button
-                  key={item.title}
-                  onClick={openChat}
-                  className="group text-left rounded-2xl p-6 border transition-all duration-300 hover:-translate-y-1"
-                  style={{
-                    backgroundColor: "white",
-                    borderColor: `${palette.navy}12`,
-                    boxShadow: "0 6px 24px rgba(14,44,69,0.05)",
-                  }}
-                >
-                  <div
-                    className="w-11 h-11 rounded-xl flex items-center justify-center text-xl border transition-transform duration-300 group-hover:scale-105"
-                    style={{
-                      backgroundColor: `${palette.gold}12`,
-                      borderColor: `${palette.gold}35`,
-                    }}
-                  >
-                    {item.icon}
-                  </div>
-
-                  <h3
-                    className="font-bold mt-5 mb-2"
-                    style={{ color: palette.navy }}
-                  >
-                    {item.title}
-                  </h3>
-
-                  <p
-                    className="text-sm leading-relaxed"
-                    style={{ color: `${palette.navy}88` }}
-                  >
-                    {item.description}
-                  </p>
-
-                  <span
-                    className="inline-block text-xs font-bold mt-4"
-                    style={{ color: palette.gold }}
-                  >
-                    Saiba mais →
+                ["01", "Orientação individual"],
+                ["02", "Documentos organizados"],
+                ["03", "Apoio no processo"],
+              ].map(([number, label]) => (
+                <div key={number}>
+                  <span className="font-serif text-xl text-[#B78E46]">
+                    {number}
                   </span>
-                </button>
+                  <p className="mt-2 text-[11px] leading-relaxed text-[#0E2C45]/65">
+                    {label}
+                  </p>
+                </div>
               ))}
             </div>
           </div>
+
+          <TravelDocsExplorer />
         </div>
+
+        {/* Processo de solicitação do visto americano */}
+        <section
+          className="relative overflow-hidden border-y border-[#B78E46]/20 py-14 md:py-20"
+          style={{ backgroundColor: palette.pale }}
+        >
+          <div className="mx-auto max-w-7xl px-6">
+            {/* Cabeçalho */}
+            <div className="mb-12 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+              <div>
+                <div className="flex items-center gap-3">
+                  <span className="h-px w-9 bg-[#B78E46]" aria-hidden="true" />
+
+                  <span className="text-[16px] font-bold uppercase tracking-[0.24em] text-[#926E2F]">
+                    Entenda o processo
+                  </span>
+                </div>
+
+                <h2 className="mt-4 font-serif text-3xl font-normal leading-tight text-[#0E2C45] md:text-5xl">
+                  Visto americano,{" "}
+                  <em className="font-normal text-[#B78E46]">passo a passo.</em>
+                </h2>
+              </div>
+
+              <p className="max-w-sm text-sm leading-[1.8] text-[#526473]">
+                Da preparação dos documentos à entrevista consular, orientamos
+                você em cada etapa.
+              </p>
+            </div>
+
+            {/* Etapas do processo */}
+            <ol className="grid list-none grid-cols-1 gap-8 p-0 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
+              {[
+                {
+                  number: "01",
+                  title: "Coleta de informações",
+                  description:
+                    "Identificação do perfil e organização dos documentos necessários.",
+                  icon: (
+                    <>
+                      <rect x="5" y="4" width="14" height="17" rx="2" />
+                      <rect x="9" y="2" width="6" height="4" rx="1" />
+                      <path d="M9 11h6M9 15h6M9 18h4" />
+                    </>
+                  ),
+                },
+                {
+                  number: "02",
+                  title: "Formulário DS-160",
+                  description:
+                    "Auxílio no preenchimento e na revisão das informações.",
+                  icon: (
+                    <>
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12" />
+                      <path d="M14 2v6h6M14 2l6 6" />
+                      <path d="M8 12h5M8 16h3" />
+                      <path d="m13 18 6-6 3 3-6 6-4 1z" />
+                    </>
+                  ),
+                },
+                {
+                  number: "03",
+                  title: "Taxa consular",
+                  description:
+                    "Orientação sobre os valores e procedimentos de pagamento.",
+                  icon: (
+                    <>
+                      <rect x="2" y="5" width="20" height="14" rx="2" />
+                      <path d="M2 10h20M6 15h4M14 15h3" />
+                    </>
+                  ),
+                },
+                {
+                  number: "04",
+                  title: "Agendamentos",
+                  description:
+                    "Auxílio nos agendamentos e preparação para a entrevista, quando necessária.",
+                  icon: (
+                    <>
+                      <rect x="3" y="5" width="18" height="16" rx="2" />
+                      <path d="M8 3v4M16 3v4M3 10h18" />
+                      <path d="m8 15 3 3 5-5" />
+                    </>
+                  ),
+                },
+              ].map((step) => (
+                <li key={step.number} className="group relative">
+                  {/* Ícone e linha de progressão */}
+                  <div className="mb-6 flex items-center gap-4">
+                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-[#B78E46]/50 text-[#926E2F] transition-colors duration-300 group-hover:border-[#B78E46] group-hover:bg-[#F2EEE7]">
+                      <svg
+                        width="25"
+                        height="25"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.4"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        {step.icon}
+                      </svg>
+                    </div>
+
+                    <span className="font-serif text-3xl text-[#B78E46]">
+                      {step.number}
+                    </span>
+
+                    {/* Linha decorativa */}
+                    <div
+                      className="relative h-px flex-1 bg-[#B78E46]/25"
+                      aria-hidden="true"
+                    >
+                      <div className="absolute inset-y-0 left-0 w-0 bg-[#B78E46] transition-all duration-500 group-hover:w-full motion-reduce:transition-none" />
+                    </div>
+                  </div>
+
+                  {/* Conteúdo */}
+                  <h3 className="text-[23px] font-bold leading-tight text-[#0E2C45]">
+                    {step.title}
+                  </h3>
+
+                  <p className="mt-3 max-w-xs text-sm leading-[1.85] font-normal">
+                    {step.description}
+                  </p>
+                </li>
+              ))}
+            </ol>
+
+            {/* Observação */}
+            <div className="mt-10 flex items-start gap-3 border-t border-[#B78E46]/20 pt-5 md:mt-12">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#926E2F"
+                strokeWidth="1.5"
+                className="mt-0.5 shrink-0"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 11v5M12 7.5v.5" />
+              </svg>
+
+              <p className="text-xs leading-relaxed text-[#526473]">
+                Cada solicitação possui suas particularidades. A decisão final é
+                de responsabilidade da autoridade consular.
+              </p>
+            </div>
+          </div>
+        </section>
       </section>
+
+      {/* Serviços de vistos e passaportes */}
+      {/* <ServicesSection onContact={openChat} /> */}
 
       <section className="py-20 px-6" style={{ backgroundColor: palette.pale }}>
         <div className="max-w-7xl mx-auto">
@@ -513,7 +358,7 @@ function App() {
         </div>
       </section>
 
-      <section
+      {/* <section
         className="py-20 px-6"
         style={{ backgroundColor: palette.subtle }}
       >
@@ -729,7 +574,7 @@ function App() {
             </p>
           </div>
         </div>
-      </section>
+      </section> */}
 
       <WhatsAppAssistant ref={assistantRef} />
       <CookieConsentBanner />

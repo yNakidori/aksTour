@@ -1,1103 +1,239 @@
-import React, { useRef, useState } from "react";
-
+import React, { useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
 import Navbar from "./assets/navbar";
-
-import Insurance from "./assets/services/insurance";
-
-import InternationalCard from "./assets/destinys/internationalCard";
-import NationalCard from "./assets/destinys/nationalCard";
-import CruiseCard from "./assets/cruise/CruiseCard";
-import BusRouteCard from "./assets/bus/BusRouteCard";
-import EventTicketCard from "./assets/events/EventTicketCard";
-
-import bannerVistos from "./assets/images/nyc.png";
-
+import Footer from "./assets/footer";
 import WhatsAppAssistant from "./assets/generic/WhatsAppAssistant";
 
 const palette = {
   navy: "#0E2C45",
   gold: "#B78E46",
-  pale: "#F6FBF8",
-  subtle: "#E6F0EC",
+  pale: "#FAF8F4",
+  subtle: "#F2EEE7",
 };
 
-const Services = () => {
+const title = "Assessoria para vistos e passaportes | AKS Vistos e Viagens";
+const description = "Conheça as etapas do visto americano, renovação, formulário DS-160, tipos de vistos, passaporte brasileiro e autorizações eletrônicas de viagem.";
+
+const sources = {
+  usa: "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html",
+  ds160: "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/forms/ds-160-online-nonimmigrant-visa-application.html",
+  study: "https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html",
+  passport: "https://www.gov.br/pt-br/servicos/obter-passaporte-comum-para-brasileiro/",
+  canada: "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/check-visa-eta.html",
+  nz: "https://www.immigration.govt.nz/visas/new-zealand-electronic-travel-authority-nzeta/",
+};
+
+const sections = [
+  ["visto-americano", "Visto americano"],
+  ["renovacao-visto-americano", "Renovação de visto"],
+  ["tipos-de-visto-americano", "Tipos de visto"],
+  ["como-tirar-visto-americano", "Como solicitar"],
+  ["vistos-outros-paises", "Outros países"],
+  ["passaporte-brasileiro", "Passaporte"],
+  ["autorizacoes-eletronicas", "Autorizações"],
+  ["perguntas-frequentes", "Dúvidas"],
+];
+
+const visaTypes = [
+  { code: "B-1", title: "Visto de negócios", description: "Para determinadas atividades comerciais temporárias, como reuniões e conferências. Não autoriza emprego regular nos EUA." },
+  { code: "B-2", title: "Visto de turismo", description: "Para viagens de lazer, visitas a familiares e outras finalidades pessoais permitidas." },
+  { code: "B-1/B-2", title: "Turismo e negócios", description: "Combina as finalidades de visita temporária das categorias B-1 e B-2." },
+  { code: "F-1 / M-1", title: "Visto de estudante", description: "Categorias destinadas a estudos acadêmicos ou profissionais, conforme o programa e a instituição de ensino." },
+];
+
+const steps = [
+  { title: "Documentos e informações", description: "Organize os dados pessoais, informações da viagem e documentos pertinentes ao seu perfil." },
+  { title: "Formulário DS-160", description: "Preencha e revise as informações da solicitação de visto de não imigrante." },
+  { title: "Pagamento da taxa", description: "Consulte os valores e siga as instruções de pagamento aplicáveis à categoria." },
+  { title: "CASV e entrevista", description: "Realize os agendamentos e compareça às etapas exigidas para a sua solicitação." },
+];
+
+const faqs = [
+  { question: "Como tirar o visto americano pela primeira vez?", answer: "Em geral, o processo envolve a definição da categoria, o formulário DS-160, o pagamento da taxa e os agendamentos exigidos. Consulte as instruções oficiais para o seu perfil." },
+  { question: "Quais documentos são necessários para tirar o visto americano?", answer: "A documentação depende da categoria e do perfil do solicitante. Passaporte, confirmação do DS-160 e outros comprovantes podem ser necessários. A lista deve ser conferida nas instruções consulares." },
+  { question: "É possível renovar o visto americano sem entrevista?", answer: "A dispensa de entrevista depende dos critérios consulares vigentes e das circunstâncias individuais. A renovação não garante a dispensa, e a autoridade consular pode solicitar uma entrevista." },
+  { question: "Quanto custa tirar o visto americano?", answer: "As taxas variam conforme a categoria e podem ser atualizadas. Consulte os valores oficiais antes de pagar. O eventual custo da assessoria é separado das taxas governamentais." },
+  { question: "Quanto tempo demora para conseguir o visto americano?", answer: "O prazo varia conforme a disponibilidade de agendamentos, a categoria e a análise consular. Não existe um prazo de aprovação garantido." },
+  { question: "Preciso contratar uma assessoria para tirar meu passaporte?", answer: "Não. A solicitação pode ser feita diretamente pelos canais oficiais da Polícia Federal. A assessoria documental é um serviço opcional de apoio à organização das etapas." },
+  { question: "A assessoria garante a aprovação do visto?", answer: "Não. A assessoria auxilia na organização do processo, mas a decisão sobre o visto pertence exclusivamente à autoridade competente." },
+];
+
+function SectionHeading({ id, eyebrow, children, description }) {
+  return (
+    <div className="mb-8 md:mb-11">
+      <div className="flex items-center gap-3">
+        <span className="h-px w-8 bg-[#B78E46]" aria-hidden="true" />
+        <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#926E2F]">{eyebrow}</span>
+      </div>
+      <h2 id={id} className="mt-4 font-serif text-3xl font-normal leading-tight tracking-tight text-[#0E2C45] md:text-4xl">{children}</h2>
+      {description && <p className="mt-4 max-w-3xl text-sm leading-relaxed text-[#526473] md:text-base">{description}</p>}
+    </div>
+  );
+}
+
+function OfficialLink({ href, children }) {
+  return <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border-b border-[#B78E46] pb-1 text-sm font-semibold text-[#0E2C45] hover:text-[#926E2F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#926E2F]">{children}<span aria-hidden="true">↗</span></a>;
+}
+
+function Checklist({ items }) {
+  return <ul className="mt-5 space-y-3 p-0">{items.map((item) => <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-[#405668]"><span aria-hidden="true" className="font-semibold text-[#926E2F]">✓</span><span>{item}</span></li>)}</ul>;
+}
+
+function usePageSeo() {
+  useEffect(() => {
+    const previousTitle = document.title;
+    const existing = document.querySelector('meta[name="description"]');
+    const meta = existing || document.createElement("meta");
+    const previousDescription = meta.getAttribute("content");
+    document.title = title;
+    meta.setAttribute("name", "description");
+    meta.setAttribute("content", description);
+    if (!existing) document.head.appendChild(meta);
+    return () => {
+      document.title = previousTitle;
+      if (!existing) meta.remove();
+      else if (previousDescription === null) meta.removeAttribute("content");
+      else meta.setAttribute("content", previousDescription);
+    };
+  }, []);
+}
+
+export default function Services() {
   const assistantRef = useRef(null);
-  const [openFaq, setOpenFaq] = useState(null);
-
-  const handleWhatsAppClick = () => {
-    assistantRef.current?.openChat();
-  };
-
-  const toggleFaq = (index) => {
-    setOpenFaq((prev) => (prev === index ? null : index));
-  };
-
-  /*
-   * ============================================================
-   * SERVIÇOS
-   * ============================================================
-   */
-
-  const serviceCategories = [
-    {
-      id: "pacotes",
-      number: "01",
-      title: "Pacotes Nacionais e Internacionais",
-      description:
-        "Encontre roteiros completos para viajar pelo Brasil ou explorar destinos internacionais.",
-    },
-    {
-      id: "passagens",
-      number: "02",
-      title: "Passagens",
-      description:
-        "Opções de passagens nacionais e internacionais para você encontrar o melhor embarque.",
-    },
-    {
-      id: "cruzeiros",
-      number: "03",
-      title: "Cruzeiros",
-      description:
-        "Experiências em alto mar para viagens românticas, familiares, de aventura ou luxo.",
-    },
-    {
-      id: "rodoviario",
-      number: "04",
-      title: "Rodoviário",
-      description: "Viagens de ônibus com conforto, segurança e praticidade.",
-    },
-    {
-      id: "seguro",
-      number: "05",
-      title: "Seguro Viagem",
-      description:
-        "Proteção para você viajar com mais tranquilidade durante toda a sua experiência.",
-    },
-    {
-      id: "transfer",
-      number: "06",
-      title: "Transfer",
-      description:
-        "Transporte organizado para facilitar seus deslocamentos durante a viagem.",
-    },
-    {
-      id: "eventos",
-      number: "07",
-      title: "Eventos e Experiências",
-      description: "Passeios, excursões, eventos e experiências selecionadas.",
-    },
-  ];
-
-  const cruiseTypes = [
-    {
-      title: "Cruzeiro Romântico",
-      description:
-        "Perfeito para casais em lua de mel ou datas especiais. Ambientes intimistas, jantares exclusivos e muito charme em alto mar.",
-      icon: "💑",
-    },
-    {
-      title: "Cruzeiro Familiar",
-      description:
-        "Atividades para todas as idades, áreas infantis, parques aquáticos e entretenimento para garantir diversão em grupo.",
-      icon: "👨‍👩‍👧‍👦",
-    },
-    {
-      title: "Cruzeiro de Aventura",
-      description:
-        "Para quem busca destinos exóticos e paisagens selvagens. Trilhas, mergulho e excursões.",
-      icon: "🌋",
-    },
-    {
-      title: "Cruzeiro de Luxo",
-      description:
-        "Cabines espaçosas, spas, restaurantes gourmet e atendimento premium a bordo.",
-      icon: "🛳️",
-    },
-    {
-      title: "Cruzeiro Temático",
-      description:
-        "Experiências com temas como gastronomia, música, esportes ou cultura pop.",
-      icon: "🎭",
-    },
-    {
-      title: "Mini Cruzeiros",
-      description:
-        "Viagens rápidas de 2 a 5 dias, ideais para escapadas curtas.",
-      icon: "⏱️",
-    },
-  ];
-
-  const busDestinations = [
-    {
-      title: "Campos do Jordão",
-      description: "A Suíça brasileira com clima ameno e charme nas montanhas.",
-      tag: "Montanhas",
-    },
-    {
-      title: "Aparecida",
-      description: "Destino perfeito para um bate-volta.",
-      tag: "Religioso",
-    },
-    {
-      title: "Santos",
-      description: "Praias, museus e história a poucos quilômetros da capital.",
-      tag: "Praia",
-    },
-  ];
-
-  const eventTypes = [
-    {
-      title: "Passeios Culturais",
-      description:
-        "Roteiros imersivos em museus, centros históricos e experiências culturais guiadas.",
-    },
-    {
-      title: "Excursões e Tours",
-      description:
-        "Saídas organizadas com transporte e guia para pontos turísticos e atrações locais.",
-    },
-    {
-      title: "Passeios Esportivos",
-      description:
-        "Vivencie eventos esportivos e atividades ao ar livre com organização e suporte.",
-    },
-    {
-      title: "Workshops e Imersões",
-      description:
-        "Experiências educativas e imersivas com curadoria e logística completa.",
-    },
-    {
-      title: "Experiências Premium",
-      description:
-        "Roteiros exclusivos, acesso VIP e conforto para transformar cada passeio em uma memória única.",
-    },
-    {
-      title: "Bate-volta Organizado",
-      description:
-        "Saídas rápidas e práticas para aproveitar atrações próximas sem se preocupar com transporte.",
-    },
-  ];
-
-  const faqs = [
-    {
-      question: "Como funciona a contratação?",
-      answer:
-        "Você entra em contato com nossa equipe, informa o que precisa e recebe orientação sobre as melhores opções para sua viagem.",
-    },
-    {
-      question: "Vocês trabalham com viagens nacionais e internacionais?",
-      answer:
-        "Sim. Trabalhamos com opções nacionais e internacionais, incluindo pacotes, passagens, cruzeiros, rodoviário e outros serviços.",
-    },
-    {
-      question: "Posso montar uma viagem personalizada?",
-      answer:
-        "Sim. Nossa equipe pode ajudar a encontrar uma combinação de serviços adequada ao seu destino e ao seu perfil.",
-    },
-    {
-      question: "Vocês oferecem seguro viagem?",
-      answer:
-        "Sim. Trabalhamos com seguro viagem para proporcionar mais tranquilidade durante sua experiência.",
-    },
-  ];
+  const openChat = () => assistantRef.current?.openChat();
+  usePageSeo();
 
   return (
     <>
       <Navbar />
-
-      <section
-        id="services"
-        className="relative overflow-hidden"
-        style={{ backgroundColor: palette.pale }}
-      >
-        {/* HERO */}
-        <div className="relative min-h-[500px] flex items-center overflow-hidden">
-          <img
-            src={bannerVistos}
-            alt="Vistos e Passaportes"
-            className="absolute inset-0 w-full h-full object-cover"
-          />
-
-          {/* Overlay para deixar o texto legível */}
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(90deg, rgba(246,251,248,0.98) 0%, rgba(246,251,248,0.92) 35%, rgba(246,251,248,0.55) 65%, rgba(246,251,248,0.15) 100%)",
-            }}
-          />
-
-          <div className="relative max-w-7xl mx-auto w-full px-6 py-24">
-            <div className="max-w-2xl">
-              <span
-                className="text-sm font-semibold uppercase tracking-[0.2em]"
-                style={{ color: palette.gold }}
-              >
-                Mundo AKS
-              </span>
-
-              <h1
-                className="text-5xl md:text-6xl font-bold mt-4 leading-[1.05]"
-                style={{ color: palette.navy }}
-              >
-                Vistos &{" "}
-                <span style={{ color: palette.gold }}>Passaportes</span>
-              </h1>
-
-              <p
-                className="mt-6 text-lg md:text-xl leading-relaxed max-w-xl"
-                style={{ color: `${palette.navy}b3` }}
-              >
-                Assessoria especializada para cuidar dos detalhes da sua viagem
-                com segurança, praticidade e tranquilidade.
-              </p>
-
-              <button
-                onClick={handleWhatsAppClick}
-                className="mt-8 px-8 py-4 rounded-xl font-semibold transition-all duration-200 hover:opacity-90 shadow-lg"
-                style={{
-                  backgroundColor: palette.navy,
-                  color: "white",
-                }}
-              >
-                Falar com um especialista
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* CONTEÚDO DOS SERVIÇOS */}
-        <div className="max-w-7xl mx-auto px-6 py-24">
-          <div className="max-w-3xl mb-16">
-            <span
-              className="text-sm font-semibold uppercase tracking-[0.2em]"
-              style={{ color: palette.gold }}
-            >
-              Serviços
-            </span>
-
-            <h2
-              className="text-4xl md:text-5xl font-bold mt-4 leading-tight"
-              style={{ color: palette.navy }}
-            >
-              Tudo o que você precisa para{" "}
-              <span style={{ color: palette.gold }}>viajar melhor.</span>
-            </h2>
-
-            <p
-              className="mt-5 text-lg leading-relaxed max-w-2xl"
-              style={{ color: `${palette.navy}99` }}
-            >
-              Da escolha do destino ao embarque, reunimos diferentes soluções
-              para tornar o planejamento da sua viagem mais simples.
-            </p>
-          </div>
-
-          {/* ==================================================
-              ÍNDICE DE SERVIÇOS
-          ================================================== */}
-
-          <div
-            className="border-t border-b"
-            style={{ borderColor: `${palette.navy}18` }}
-          >
-            {serviceCategories.map((service) => (
-              <a
-                key={service.id}
-                href={`#${service.id}`}
-                className="group grid grid-cols-[55px_1fr_auto] md:grid-cols-[80px_1fr_2fr_auto] items-center gap-4 py-6 transition-all duration-200"
-                style={{
-                  borderBottom: `1px solid ${palette.navy}12`,
-                }}
-              >
-                <span
-                  className="text-sm font-semibold"
-                  style={{ color: palette.gold }}
-                >
-                  {service.number}
-                </span>
-
-                <h3
-                  className="text-lg md:text-xl font-semibold"
-                  style={{ color: palette.navy }}
-                >
-                  {service.title}
-                </h3>
-
-                <p
-                  className="hidden md:block text-sm"
-                  style={{ color: `${palette.navy}88` }}
-                >
-                  {service.description}
-                </p>
-
-                <span
-                  className="text-xl transition-transform duration-200 group-hover:translate-x-1"
-                  style={{ color: palette.gold }}
-                >
-                  →
-                </span>
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ======================================================
-          PACOTES NACIONAIS E INTERNACIONAIS
-      ====================================================== */}
-
-      <section
-        id="pacotes"
-        className="py-24 px-6"
-        style={{ backgroundColor: "white" }}
-      >
-        <div className="max-w-7xl mx-auto">
-          <div className="max-w-2xl mb-12">
-            <span
-              className="text-sm font-semibold uppercase tracking-[0.2em]"
-              style={{ color: palette.gold }}
-            >
-              01 — Pacotes
-            </span>
-
-            <h2
-              className="text-3xl md:text-4xl font-bold mt-3"
-              style={{ color: palette.navy }}
-            >
-              Pacotes Nacionais e Internacionais
-            </h2>
-
-            <p
-              className="mt-4 leading-relaxed"
-              style={{ color: `${palette.navy}88` }}
-            >
-              Roteiros completos para conhecer destinos dentro e fora do Brasil.
-            </p>
-          </div>
-
-          {/* Nacionais */}
-
-          <div className="mb-16">
-            <div className="flex items-end justify-between mb-6">
+      <main className="min-h-screen pt-[76px] min-[900px]:pt-[87px]" style={{ backgroundColor: palette.pale, color: palette.navy }}>
+        {/* Abertura editorial, sem imagem ou chamada comercial redundante */}
+        <section aria-labelledby="services-title" className="relative overflow-hidden border-b border-[#B78E46]/25">
+          <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-48 hidden h-[520px] w-[520px] rounded-full border border-[#B78E46]/20 lg:block" />
+          <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-36 hidden h-[520px] w-[520px] rounded-full border border-[#B78E46]/15 lg:block" />
+          <div className="relative mx-auto max-w-7xl px-6 pb-12 pt-7 md:pb-16 md:pt-9">
+            <nav aria-label="Localização na página" className="flex items-center gap-3 text-xs text-[#526473]">
+              <Link to="/" className="hover:underline">Início</Link><span aria-hidden="true">/</span><span aria-current="page">Vistos e passaportes</span>
+            </nav>
+            <div className="mt-10 grid items-end gap-6 lg:grid-cols-[1.35fr_0.65fr] lg:gap-16">
               <div>
-                <span
-                  className="text-xs uppercase tracking-widest font-semibold"
-                  style={{ color: palette.gold }}
-                >
-                  Brasil
-                </span>
-
-                <h3
-                  className="text-2xl font-bold mt-1"
-                  style={{ color: palette.navy }}
-                >
-                  Pacotes Nacionais
-                </h3>
+                <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#926E2F]">AKS Vistos e Viagens · Assessoria documental</p>
+                <h1 id="services-title" className="mt-4 max-w-3xl font-serif text-[clamp(2.5rem,5vw,4.5rem)] font-normal leading-[1.06] tracking-[-0.035em]">Assessoria para vistos <em className="font-normal text-[#926E2F]">e passaportes.</em></h1>
               </div>
-            </div>
-
-            <div
-              className="rounded-2xl p-4 md:p-8 border"
-              style={{
-                backgroundColor: palette.pale,
-                borderColor: `${palette.navy}15`,
-              }}
-            >
-              <NationalCard filterType="package" />
+              <p className="max-w-md border-l border-[#B78E46]/60 pl-5 text-base leading-[1.85] text-[#526473]">Entenda como solicitar ou renovar seu visto americano, preparar a documentação e conhecer os requisitos de outros destinos internacionais.</p>
             </div>
           </div>
+        </section>
 
-          {/* Internacionais */}
+        {/* Índice com links reais para o conteúdo */}
+        <nav aria-label="Índice de serviços" className="text-[16px] border-b border-[#B78E46]/20 bg-[#B78E46]">
+          <ul className="mx-auto flex max-w-7xl flex-wrap gap-x-6 gap-y-2 px-6 py-4">
+            {sections.map(([id, label]) => <li key={id}><a href={`#${id}`} className="inline-block py-2 text-xs font-semibold text-[#0E2C45] transition-colors hover:text-[#926E2F] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#926E2F]">{label}</a></li>)}
+          </ul>
+        </nav>
 
-          <div>
-            <div className="mb-6">
-              <span
-                className="text-xs uppercase tracking-widest font-semibold"
-                style={{ color: palette.gold }}
-              >
-                Mundo
-              </span>
-
-              <h3
-                className="text-2xl font-bold mt-1"
-                style={{ color: palette.navy }}
-              >
-                Pacotes Internacionais
-              </h3>
-            </div>
-
-            <div
-              className="rounded-2xl p-4 md:p-8 border"
-              style={{
-                backgroundColor: palette.pale,
-                borderColor: `${palette.navy}15`,
-              }}
-            >
-              <InternationalCard filterType="package" />
-            </div>
-          </div>
+        {/* Primeira solicitação e renovação */}
+        <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-2 md:gap-0 md:py-20">
+          <section id="visto-americano" aria-labelledby="visto-title" className="scroll-mt-28 md:border-r md:border-[#B78E46]/25 md:pr-12">
+            <SectionHeading id="visto-title" eyebrow="01 — Primeira solicitação">Assessoria para visto americano</SectionHeading>
+            <p className="text-sm leading-[1.85] text-[#526473] md:text-base">Se você pretende viajar aos Estados Unidos, o primeiro passo é entender a categoria de visto adequada e preparar a documentação. A AKS auxilia na organização das informações e das etapas da solicitação.</p>
+            <Checklist items={["Organização dos documentos e informações", "Auxílio com o formulário DS-160", "Orientações sobre taxas e agendamentos", "Preparação para as etapas consulares"]} />
+            <div className="mt-7"><a href="#como-tirar-visto-americano" className="border-b border-[#B78E46] pb-1 text-sm font-semibold hover:text-[#926E2F]">Conheça o passo a passo <span aria-hidden="true">→</span></a></div>
+          </section>
+          <section id="renovacao-visto-americano" aria-labelledby="renewal-title" className="scroll-mt-28 border-t border-[#B78E46]/25 pt-9 md:border-t-0 md:pl-12 md:pt-0">
+            <SectionHeading id="renewal-title" eyebrow="02 — Novo pedido">Renovação de visto americano</SectionHeading>
+            <p className="text-sm leading-[1.85] text-[#526473] md:text-base">Seu visto venceu ou está próximo do vencimento? A renovação exige uma nova solicitação e deve seguir os critérios consulares em vigor. Conte com apoio para organizar essa etapa.</p>
+            <Checklist items={["Conferência das informações do visto anterior", "Organização do novo pedido", "Verificação das instruções sobre entrevista", "Orientações para agendamentos necessários"]} />
+            <div className="mt-7"><OfficialLink href={sources.usa}>Consultar instruções oficiais</OfficialLink></div>
+          </section>
         </div>
-      </section>
 
-      {/* ======================================================
-          PASSAGENS
-      ====================================================== */}
-
-      <section
-        id="passagens"
-        className="py-24 px-6"
-        style={{ backgroundColor: palette.subtle }}
-      >
-        <div className="max-w-7xl mx-auto">
-          {/* CABEÇALHO */}
-          <div className="max-w-2xl mb-12">
-            <span
-              className="text-sm font-semibold uppercase tracking-[0.2em]"
-              style={{ color: palette.gold }}
-            >
-              02 — Passagens
-            </span>
-
-            <h2
-              className="text-3xl md:text-4xl font-bold mt-3"
-              style={{ color: palette.navy }}
-            >
-              Passagens
-            </h2>
-
-            <p
-              className="mt-4 leading-relaxed"
-              style={{ color: `${palette.navy}88` }}
-            >
-              Encontre opções de embarque para destinos nacionais e
-              internacionais.
-            </p>
-          </div>
-
-          {/* =========================================
-        PASSAGENS NACIONAIS
-    ========================================= */}
-
-          <div className="mb-16">
-            <div className="mb-6">
-              <span
-                className="text-xs uppercase tracking-widest font-semibold"
-                style={{ color: palette.gold }}
-              >
-                Brasil
-              </span>
-
-              <h3
-                className="text-2xl font-bold mt-1"
-                style={{ color: palette.navy }}
-              >
-                Passagens Nacionais
-              </h3>
+        {/* Categorias de visto: conteúdo visível, sem carrossel */}
+        <section id="tipos-de-visto-americano" aria-labelledby="types-title" className="scroll-mt-28 border-y border-[#B78E46]/20 bg-[#F2EEE7] py-14 md:py-20">
+          <div className="mx-auto max-w-7xl px-6">
+            <SectionHeading id="types-title" eyebrow="03 — Finalidade da viagem" description="Os vistos americanos são classificados de acordo com o objetivo da viagem. Conheça algumas das categorias mais comuns de não imigrante.">Quais são os tipos de visto para os EUA?</SectionHeading>
+            <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+              {visaTypes.map((visa) => <article key={visa.code} className="group border-t border-[#B78E46]/45 pt-5">
+                <span className="font-serif text-3xl text-[#926E2F]">{visa.code}</span>
+                <h3 className="mt-3 font-serif text-2xl leading-tight">{visa.title}</h3>
+                <p className="mt-3 text-sm leading-[1.8] text-[#526473]">{visa.description}</p>
+              </article>)}
             </div>
+            <div className="mt-8 flex flex-wrap gap-x-8 gap-y-4"><OfficialLink href={sources.usa}>Vistos de visitante</OfficialLink><OfficialLink href={sources.study}>Vistos de estudante</OfficialLink></div>
+          </div>
+        </section>
 
-            <div
-              className="rounded-2xl p-4 md:p-8 border"
-              style={{
-                backgroundColor: "white",
-                borderColor: `${palette.navy}15`,
-                boxShadow: "0 8px 30px rgba(14,44,69,0.05)",
-              }}
-            >
-              <NationalCard filterType="ticket" />
+        {/* Processo */}
+        <section id="como-tirar-visto-americano" aria-labelledby="steps-title" className="scroll-mt-28 py-14 md:py-20">
+          <div className="mx-auto max-w-7xl px-6">
+            <SectionHeading id="steps-title" eyebrow="04 — Guia de solicitação" description="Um resumo das etapas normalmente envolvidas no pedido de visto americano. As exigências podem variar conforme o caso.">Como tirar o visto americano?</SectionHeading>
+            <ol className="grid list-none gap-8 p-0 sm:grid-cols-2 lg:grid-cols-4">
+              {steps.map((step, index) => <li key={step.title} className="group">
+                <div className="mb-5 flex items-center gap-4"><span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#B78E46]/50 font-serif text-xl text-[#926E2F]">0{index + 1}</span><span aria-hidden="true" className="relative h-px flex-1 bg-[#B78E46]/30"><span className="absolute inset-y-0 left-0 w-0 bg-[#B78E46] transition-all duration-500 group-hover:w-full motion-reduce:transition-none" /></span></div>
+                <h3 className="font-serif text-xl leading-tight">{step.title}</h3><p className="mt-3 text-sm leading-[1.8] text-[#526473]">{step.description}</p>
+              </li>)}
+            </ol>
+            <div className="mt-8"><OfficialLink href={sources.ds160}>Informações oficiais sobre o DS-160</OfficialLink></div>
+          </div>
+        </section>
+
+        {/* Outros destinos: informações gerais, sem prometer serviços não confirmados */}
+        <section id="vistos-outros-paises" aria-labelledby="countries-title" className="scroll-mt-28 border-y border-[#B78E46]/20 bg-[#F2EEE7] py-14 md:py-20">
+          <div className="mx-auto max-w-7xl px-6">
+            <SectionHeading id="countries-title" eyebrow="05 — Destinos internacionais" description="Cada país possui regras próprias de entrada. Antes de viajar, confira a documentação exigida para sua nacionalidade, finalidade e duração da estadia.">Vistos para outros países</SectionHeading>
+            <div className="grid gap-5 md:grid-cols-2">
+              <article className="border border-[#B78E46]/25 bg-[#FAF8F4] p-6 md:p-8">
+                <p className="text-[11px] font-bold uppercase tracking-widest text-[#926E2F]">América do Norte</p><h3 className="mt-3 font-serif text-2xl">Visto canadense e eTA</h3><p className="mt-3 text-sm leading-[1.8] text-[#526473]">O Canadá pode exigir visto de visitante ou autorização eletrônica de viagem, conforme o perfil do viajante e os critérios de elegibilidade.</p><div className="mt-5"><OfficialLink href={sources.canada}>Requisitos oficiais do Canadá</OfficialLink></div>
+              </article>
+              <article className="border border-[#B78E46]/25 bg-[#FAF8F4] p-6 md:p-8">
+                <p className="text-[11px] font-bold uppercase tracking-widest text-[#926E2F]">Oceania</p><h3 className="mt-3 font-serif text-2xl">Nova Zelândia e NZeTA</h3><p className="mt-3 text-sm leading-[1.8] text-[#526473]">Viajantes elegíveis podem utilizar a NZeTA para determinadas viagens. Outros precisam solicitar um visto adequado antes do embarque.</p><div className="mt-5"><OfficialLink href={sources.nz}>Requisitos oficiais da Nova Zelândia</OfficialLink></div>
+              </article>
             </div>
           </div>
+        </section>
 
-          {/* =========================================
-        PASSAGENS INTERNACIONAIS
-    ========================================= */}
-
-          <div>
-            <div className="mb-6">
-              <span
-                className="text-xs uppercase tracking-widest font-semibold"
-                style={{ color: palette.gold }}
-              >
-                Mundo
-              </span>
-
-              <h3
-                className="text-2xl font-bold mt-1"
-                style={{ color: palette.navy }}
-              >
-                Passagens Internacionais
-              </h3>
+        {/* Passaportes e autorizações */}
+        <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-2 md:gap-0 md:py-20">
+          <section id="passaporte-brasileiro" aria-labelledby="passport-title" className="scroll-mt-28 md:border-r md:border-[#B78E46]/25 md:pr-12">
+            <SectionHeading id="passport-title" eyebrow="06 — Documentação">Como tirar o passaporte brasileiro?</SectionHeading>
+            <p className="text-sm leading-[1.85] text-[#526473] md:text-base">A emissão de passaporte brasileiro no Brasil é realizada pela Polícia Federal. O solicitante pode iniciar o pedido diretamente pelo canal oficial, sem contratar intermediários.</p>
+            <Checklist items={["Conferência da documentação exigida", "Preenchimento da solicitação", "Pagamento e agendamento conforme instruções oficiais", "Comparecimento e retirada do documento"]} />
+            <div className="mt-7"><OfficialLink href={sources.passport}>Solicitar pelo portal oficial</OfficialLink></div>
+          </section>
+          <section id="autorizacoes-eletronicas" aria-labelledby="eta-title" className="scroll-mt-28 border-t border-[#B78E46]/25 pt-9 md:border-t-0 md:pl-12 md:pt-0">
+            <SectionHeading id="eta-title" eyebrow="07 — Autorizações de viagem">Autorizações eletrônicas de viagem</SectionHeading>
+            <p className="text-sm leading-[1.85] text-[#526473] md:text-base">Autorizações eletrônicas são exigidas por alguns destinos para viajantes elegíveis. Elas não substituem todos os tipos de visto e não garantem a entrada no país.</p>
+            <div className="mt-5 divide-y divide-[#B78E46]/20 border-y border-[#B78E46]/20">
+              <div className="flex items-center justify-between gap-4 py-4"><div><h3 className="font-serif text-xl">eTA</h3><p className="text-sm text-[#526473]">Canadá</p></div><OfficialLink href={sources.canada}>Requisitos</OfficialLink></div>
+              <div className="flex items-center justify-between gap-4 py-4"><div><h3 className="font-serif text-xl">NZeTA</h3><p className="text-sm text-[#526473]">Nova Zelândia</p></div><OfficialLink href={sources.nz}>Requisitos</OfficialLink></div>
             </div>
+          </section>
+        </div>
 
-            <div
-              className="rounded-2xl p-4 md:p-8 border"
-              style={{
-                backgroundColor: "white",
-                borderColor: `${palette.navy}15`,
-                boxShadow: "0 8px 30px rgba(14,44,69,0.05)",
-              }}
-            >
-              <InternationalCard filterType="ticket" />
+        {/* FAQ nativo: respostas presentes no HTML renderizado */}
+        <section id="perguntas-frequentes" aria-labelledby="faq-title" className="scroll-mt-28 border-y border-[#B78E46]/20 bg-[#F2EEE7] py-14 md:py-20">
+          <div className="mx-auto grid max-w-7xl gap-8 px-6 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
+            <SectionHeading id="faq-title" eyebrow="08 — Perguntas frequentes" description="Respostas para dúvidas comuns sobre vistos, prazos e documentação de viagem.">Dúvidas sobre vistos e passaportes</SectionHeading>
+            <div className="divide-y divide-[#B78E46]/25 border-y border-[#B78E46]/25">
+              {faqs.map((faq) => <details key={faq.question} className="group">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-sm font-semibold leading-relaxed hover:text-[#926E2F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#926E2F] [&::-webkit-details-marker]:hidden"><span>{faq.question}</span><span aria-hidden="true" className="shrink-0 text-xl font-normal text-[#926E2F] transition-transform group-open:rotate-45 motion-reduce:transition-none">+</span></summary>
+                <p className="pb-5 pr-7 text-sm leading-[1.85] text-[#526473]">{faq.answer}</p>
+              </details>)}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ======================================================
-          CRUZEIROS
-      ====================================================== */}
-
-      <section
-        id="cruzeiros"
-        className="py-24 px-6"
-        style={{ backgroundColor: palette.pale }}
-      >
-        <div className="max-w-7xl mx-auto">
-          <div className="max-w-2xl mb-12">
-            <span
-              className="text-sm font-semibold uppercase tracking-[0.2em]"
-              style={{ color: palette.gold }}
-            >
-              03 — Cruzeiros
-            </span>
-
-            <h2
-              className="text-3xl md:text-4xl font-bold mt-3"
-              style={{ color: palette.navy }}
-            >
-              Cruzeiros
-            </h2>
-
-            <p
-              className="mt-4 leading-relaxed"
-              style={{ color: `${palette.navy}88` }}
-            >
-              Escolha o estilo de viagem que combina com você e encontre sua
-              próxima experiência em alto mar.
-            </p>
+        {/* Uma única chamada comercial no final */}
+        <section aria-labelledby="contact-title" className="py-12 md:py-16">
+          <div className="mx-auto flex max-w-7xl flex-col gap-7 px-6 md:flex-row md:items-center md:justify-between">
+            <div><p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#926E2F]">Atendimento personalizado</p><h2 id="contact-title" className="mt-3 font-serif text-3xl font-normal md:text-4xl">Vamos organizar sua próxima viagem?</h2><p className="mt-3 max-w-xl text-sm leading-relaxed text-[#526473]">Converse com nossa equipe sobre o apoio documental disponível para o seu caso.</p></div>
+            <button type="button" onClick={openChat} className="group inline-flex shrink-0 items-center justify-center gap-5 self-start bg-[#0E2C45] px-6 py-4 text-sm font-semibold text-white hover:bg-[#173E5D] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#926E2F] md:self-auto">Falar com um especialista <span aria-hidden="true" className="text-[#D4B477] transition-transform group-hover:translate-x-1 motion-reduce:transition-none">→</span></button>
           </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mb-16">
-            {cruiseTypes.map((type) => (
-              <div
-                key={type.title}
-                className="p-7 rounded-2xl border transition-all duration-300 hover:-translate-y-1"
-                style={{
-                  backgroundColor: "white",
-                  borderColor: `${palette.navy}15`,
-                  boxShadow: "0 5px 25px rgba(14,44,69,0.05)",
-                }}
-              >
-                <div className="text-3xl mb-5">{type.icon}</div>
-
-                <h3
-                  className="font-semibold text-lg mb-3"
-                  style={{ color: palette.navy }}
-                >
-                  {type.title}
-                </h3>
-
-                <p
-                  className="text-sm leading-relaxed"
-                  style={{ color: `${palette.navy}88` }}
-                >
-                  {type.description}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <div>
-            <div className="mb-6">
-              <span
-                className="text-xs uppercase tracking-widest font-semibold"
-                style={{ color: palette.gold }}
-              >
-                Ofertas
-              </span>
-
-              <h3
-                className="text-2xl font-bold mt-1"
-                style={{ color: palette.navy }}
-              >
-                Cruzeiros disponíveis
-              </h3>
-            </div>
-
-            <CruiseCard />
-          </div>
-        </div>
-      </section>
-
-      {/* ======================================================
-          RODOVIÁRIO
-      ====================================================== */}
-
-      <section
-        id="rodoviario"
-        className="py-24 px-6"
-        style={{ backgroundColor: palette.subtle }}
-      >
-        <div className="max-w-7xl mx-auto">
-          <div className="max-w-2xl mb-12">
-            <span
-              className="text-sm font-semibold uppercase tracking-[0.2em]"
-              style={{ color: palette.gold }}
-            >
-              04 — Rodoviário
-            </span>
-
-            <h2
-              className="text-3xl md:text-4xl font-bold mt-3"
-              style={{ color: palette.navy }}
-            >
-              Viagens Rodoviárias
-            </h2>
-
-            <p
-              className="mt-4 leading-relaxed"
-              style={{ color: `${palette.navy}88` }}
-            >
-              Viagens práticas e confortáveis para destinos próximos de São
-              Paulo.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-5 mb-12">
-            {busDestinations.map((destination) => (
-              <div
-                key={destination.title}
-                className="rounded-2xl overflow-hidden border bg-white"
-                style={{
-                  borderColor: `${palette.navy}15`,
-                }}
-              >
-                <div
-                  className="h-2"
-                  style={{ backgroundColor: palette.gold }}
-                />
-
-                <div className="p-7">
-                  <span
-                    className="text-xs uppercase tracking-widest font-semibold"
-                    style={{ color: palette.gold }}
-                  >
-                    {destination.tag}
-                  </span>
-
-                  <h3
-                    className="text-xl font-bold mt-2"
-                    style={{ color: palette.navy }}
-                  >
-                    {destination.title}
-                  </h3>
-
-                  <p
-                    className="text-sm leading-relaxed mt-3"
-                    style={{ color: `${palette.navy}88` }}
-                  >
-                    {destination.description}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <BusRouteCard />
-        </div>
-      </section>
-
-      {/* ======================================================
-          SEGURO VIAGEM
-      ====================================================== */}
-
-      <section
-        id="seguro"
-        className="py-24 px-6"
-        style={{ backgroundColor: "white" }}
-      >
-        <div className="max-w-6xl mx-auto">
-          <div
-            className="rounded-3xl p-8 md:p-14 border"
-            style={{
-              backgroundColor: palette.pale,
-              borderColor: `${palette.navy}15`,
-            }}
-          >
-            <div className="max-w-3xl">
-              <span
-                className="text-sm font-semibold uppercase tracking-[0.2em]"
-                style={{ color: palette.gold }}
-              >
-                05 — Seguro Viagem
-              </span>
-
-              <h2
-                className="text-3xl md:text-4xl font-bold mt-3"
-                style={{ color: palette.navy }}
-              >
-                Viaje com mais tranquilidade
-              </h2>
-
-              <p
-                className="mt-5 text-lg leading-relaxed"
-                style={{ color: `${palette.navy}99` }}
-              >
-                Proteja sua viagem contra imprevistos e conte com assistência
-                quando precisar.
-              </p>
-
-              <div className="grid sm:grid-cols-2 gap-4 mt-10">
-                {[
-                  "Cobertura durante a viagem",
-                  "Assistência em caso de imprevistos",
-                  "Opções para diferentes destinos",
-                  "Suporte especializado",
-                ].map((item) => (
-                  <div
-                    key={item}
-                    className="flex items-center gap-3 p-4 rounded-xl bg-white border"
-                    style={{
-                      borderColor: `${palette.navy}12`,
-                    }}
-                  >
-                    <span
-                      className="w-7 h-7 rounded-full flex items-center justify-center text-sm font-bold"
-                      style={{
-                        backgroundColor: `${palette.gold}20`,
-                        color: palette.gold,
-                      }}
-                    >
-                      ✓
-                    </span>
-
-                    <span
-                      className="text-sm font-medium"
-                      style={{ color: palette.navy }}
-                    >
-                      {item}
-                    </span>
-                  </div>
-                ))}
-              </div>
-
-              <button
-                onClick={handleWhatsAppClick}
-                className="mt-10 px-7 py-3.5 rounded-xl font-semibold transition-opacity hover:opacity-90"
-                style={{
-                  backgroundColor: palette.navy,
-                  color: "white",
-                }}
-              >
-                Solicitar Seguro
-              </button>
-            </div>
-          </div>
-        </div>
-        <Insurance />
-      </section>
-
-      {/* ======================================================
-          TRANSFER
-      ====================================================== */}
-
-      <section
-        id="transfer"
-        className="py-24 px-6"
-        style={{ backgroundColor: palette.subtle }}
-      >
-        <div className="max-w-6xl mx-auto">
-          <div className="max-w-2xl">
-            <span
-              className="text-sm font-semibold uppercase tracking-[0.2em]"
-              style={{ color: palette.gold }}
-            >
-              06 — Transfer
-            </span>
-
-            <h2
-              className="text-3xl md:text-4xl font-bold mt-3"
-              style={{ color: palette.navy }}
-            >
-              Seu deslocamento também faz parte da viagem
-            </h2>
-
-            <p
-              className="mt-5 leading-relaxed"
-              style={{ color: `${palette.navy}88` }}
-            >
-              Organize seus deslocamentos com antecedência e chegue ao seu
-              destino com mais praticidade.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-5 mt-12">
-            {[
-              {
-                icon: "✈",
-                title: "Aeroporto",
-                description:
-                  "Transporte entre aeroporto, hotel e outros pontos.",
-              },
-              {
-                icon: "🚐",
-                title: "Hotel",
-                description: "Deslocamentos organizados durante sua estadia.",
-              },
-              {
-                icon: "📍",
-                title: "Destino",
-                description: "Transfer personalizado conforme sua necessidade.",
-              },
-            ].map((item) => (
-              <div
-                key={item.title}
-                className="bg-white rounded-2xl p-7 border"
-                style={{
-                  borderColor: `${palette.navy}15`,
-                }}
-              >
-                <div className="text-2xl mb-5" style={{ color: palette.gold }}>
-                  {item.icon}
-                </div>
-
-                <h3
-                  className="text-lg font-semibold"
-                  style={{ color: palette.navy }}
-                >
-                  {item.title}
-                </h3>
-
-                <p
-                  className="text-sm leading-relaxed mt-3"
-                  style={{ color: `${palette.navy}88` }}
-                >
-                  {item.description}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <button
-            onClick={handleWhatsAppClick}
-            className="mt-10 px-7 py-3.5 rounded-xl font-semibold transition-opacity hover:opacity-90"
-            style={{
-              backgroundColor: palette.gold,
-              color: palette.navy,
-            }}
-          >
-            Solicitar Transfer
-          </button>
-        </div>
-      </section>
-
-      {/* ======================================================
-          EVENTOS
-      ====================================================== */}
-
-      <section
-        id="eventos"
-        className="py-24 px-6"
-        style={{ backgroundColor: palette.pale }}
-      >
-        <div className="max-w-7xl mx-auto">
-          <div className="max-w-2xl mb-12">
-            <span
-              className="text-sm font-semibold uppercase tracking-[0.2em]"
-              style={{ color: palette.gold }}
-            >
-              07 — Eventos
-            </span>
-
-            <h2
-              className="text-3xl md:text-4xl font-bold mt-3"
-              style={{ color: palette.navy }}
-            >
-              Eventos e Experiências
-            </h2>
-
-            <p
-              className="mt-4 leading-relaxed"
-              style={{ color: `${palette.navy}88` }}
-            >
-              Passeios, excursões e experiências selecionadas para tornar sua
-              viagem ainda mais especial.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mb-16">
-            {eventTypes.map((event) => (
-              <div
-                key={event.title}
-                className="rounded-2xl p-7 border bg-white transition-all duration-300 hover:-translate-y-1"
-                style={{
-                  borderColor: `${palette.navy}15`,
-                  boxShadow: "0 5px 25px rgba(14,44,69,0.05)",
-                }}
-              >
-                <div
-                  className="w-10 h-10 rounded-full flex items-center justify-center mb-5 text-sm font-bold"
-                  style={{
-                    backgroundColor: `${palette.gold}18`,
-                    color: palette.gold,
-                  }}
-                >
-                  +
-                </div>
-
-                <h3
-                  className="font-semibold text-lg mb-3"
-                  style={{ color: palette.navy }}
-                >
-                  {event.title}
-                </h3>
-
-                <p
-                  className="text-sm leading-relaxed"
-                  style={{ color: `${palette.navy}88` }}
-                >
-                  {event.description}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <div>
-            <div className="mb-6">
-              <span
-                className="text-xs uppercase tracking-widest font-semibold"
-                style={{ color: palette.gold }}
-              >
-                Experiências disponíveis
-              </span>
-
-              <h3
-                className="text-2xl font-bold mt-1"
-                style={{ color: palette.navy }}
-              >
-                Próximos eventos
-              </h3>
-            </div>
-
-            <EventTicketCard />
-          </div>
-        </div>
-      </section>
-
-      {/* ======================================================
-          FAQ
-      ====================================================== */}
-
-      <section className="py-24 px-6" style={{ backgroundColor: "white" }}>
-        <div className="max-w-3xl mx-auto">
-          <div className="text-center mb-12">
-            <span
-              className="text-sm font-semibold uppercase tracking-[0.2em]"
-              style={{ color: palette.gold }}
-            >
-              Dúvidas
-            </span>
-
-            <h2
-              className="text-3xl md:text-4xl font-bold mt-3"
-              style={{ color: palette.navy }}
-            >
-              Perguntas frequentes
-            </h2>
-          </div>
-
-          <div className="space-y-3">
-            {faqs.map((faq, index) => (
-              <div
-                key={faq.question}
-                className="rounded-xl border overflow-hidden"
-                style={{
-                  borderColor: `${palette.navy}15`,
-                }}
-              >
-                <button
-                  onClick={() => toggleFaq(index)}
-                  className="w-full flex items-center justify-between text-left p-5 font-semibold"
-                  style={{ color: palette.navy }}
-                >
-                  {faq.question}
-
-                  <span
-                    className="text-xl transition-transform"
-                    style={{
-                      color: palette.gold,
-                      transform:
-                        openFaq === index ? "rotate(45deg)" : "rotate(0deg)",
-                    }}
-                  >
-                    +
-                  </span>
-                </button>
-
-                {openFaq === index && (
-                  <div
-                    className="px-5 pb-5 text-sm leading-relaxed"
-                    style={{ color: `${palette.navy}88` }}
-                  >
-                    {faq.answer}
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ======================================================
-          CTA
-      ====================================================== */}
-
-      <section className="py-24 px-6" style={{ backgroundColor: palette.pale }}>
-        <div
-          className="max-w-5xl mx-auto rounded-3xl p-10 md:p-16 text-center"
-          style={{
-            backgroundColor: palette.navy,
-          }}
-        >
-          <span
-            className="text-sm font-semibold uppercase tracking-[0.2em]"
-            style={{ color: palette.gold }}
-          >
-            Vamos planejar?
-          </span>
-
-          <h2
-            className="text-3xl md:text-4xl font-bold mt-4"
-            style={{ color: "white" }}
-          >
-            Sua próxima viagem começa aqui.
-          </h2>
-
-          <p
-            className="max-w-2xl mx-auto mt-5 text-lg leading-relaxed"
-            style={{ color: `${palette.subtle}cc` }}
-          >
-            Fale com nossa equipe e encontre as melhores opções para o seu
-            próximo destino.
-          </p>
-
-          <button
-            onClick={handleWhatsAppClick}
-            className="mt-9 px-9 py-4 rounded-xl font-bold transition-opacity hover:opacity-90"
-            style={{
-              backgroundColor: palette.gold,
-              color: palette.navy,
-            }}
-          >
-            Falar no WhatsApp
-          </button>
-        </div>
-      </section>
-
+          <p className="mx-auto mt-8 max-w-7xl px-6 text-xs leading-relaxed text-[#526473]">A AKS é uma empresa privada de assessoria documental, sem vínculo com órgãos governamentais. A contratação de assessoria é opcional e não garante a emissão de documentos, a concessão de vistos ou a entrada em outro país.</p>
+        </section>
+      </main>
       <WhatsAppAssistant ref={assistantRef} />
+      <Footer />
     </>
   );
-};
-
-export default Services;
+}
