@@ -7,7 +7,7 @@ const navigation = [
   { label: "Início", to: "/", end: true },
   { label: "Vistos", to: "/visas" },
   { label: "Serviços", to: "/services" },
-  { label: "Soluções em viagens", to: "/trips" },
+  { label: "Soluções em viagens", to: "/blog" },
   // { label: "Seguros", to: "/insurance" },
   // { label: "Passagens", to: "/flights" },
   // { label: "Pacotes", to: "/packages" },

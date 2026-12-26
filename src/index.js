@@ -16,6 +16,9 @@ import SignIn from "./auth/signin";
 import LogIn from "./auth/login";
 import Social from "./Social";
 import Admin from "./Admin";
+import Blog from "./Blog.jsx";
+import BlogPost from "./BlogPost.jsx";
+import VisaPromotion from "./Promotions.jsx";
 import ProtectedRoute from "./ProtectedRoute";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
@@ -36,6 +39,9 @@ root.render(
         <Route path="/bus" element={<Bus />} />
         <Route path="/services" element={<Services />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/blog" element={<Blog />} />
+        <Route path="/blog/:slug" element={<BlogPost />} />
+        <Route path="/visas" element={<VisaPromotion />} />
         <Route path="/signin" element={<SignIn />} />
         <Route path="/login" element={<LogIn />} />
         <Route

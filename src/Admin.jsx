@@ -25,6 +25,9 @@ import BannerPreview from "./assets/admin/BannerPreview";
 import CreatePostForm from "./assets/admin/CreatePostForm";
 import PostList from "./assets/admin/PostList";
 
+import CreateVisaForm from "./assets/admin/CreateVisaPromotionForm";
+import VisaList from "./assets/admin/VisaPromotionList";
+
 // Os componentes de cadastro e listagem continuam os mesmos.
 // Para adicionar um módulo no futuro, basta registrá-lo aqui.
 const modules = [
@@ -105,6 +108,19 @@ const modules = [
     icon: "bus",
     Form: CreateBusForm,
     List: BusRouteCard,
+  },
+  {
+    id: "visa",
+    group: "tourism",
+    label: "Vistos",
+    title: "Vistos",
+    description: "Gerencie promocões de vistos.",
+    formTitle: "Novo visto",
+    formDescription: "Cadastre uma nova promoção de visto.",
+    listTitle: "Vistos cadastrados",
+    icon: "globe",
+    Form: CreateVisaForm,
+    List: VisaList,
   },
   {
     id: "settings",

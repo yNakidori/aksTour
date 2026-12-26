@@ -1,16 +1,8 @@
 import "./App.css";
 import { useRef } from "react";
 import Navbar from "./assets/navbar";
-import Banner_Mobile from "./assets/images/Banner_mobile.png";
-import Banner from "./assets/images/New_Banner.png";
 import VisaHero from "./assets/images/visa-hero.jpg";
 import CardsBar from "./assets/homepage/cardsBar";
-import AccommodationList from "./assets/admin/AccommodationList";
-import Savan from "./assets/homepage/savan";
-import EuroTuor from "./assets/homepage/euroTuor";
-import Featured from "./assets/homepage/featured";
-import Companys from "./assets/homepage/companys";
-import Clients from "./assets/homepage/clients";
 import Footer from "./assets/footer";
 import WhatsAppAssistant from "./assets/generic/WhatsAppAssistant";
 import CookieConsentBanner from "./assets/generic/CookieConsentBanner";
@@ -44,7 +36,6 @@ function App() {
         style={{ backgroundColor: palette.pale }}
       >
         <div className="relative isolate w-full overflow-hidden">
-
           {/* Fotografia */}
           <div className="absolute inset-0" aria-hidden="true">
             <img
@@ -87,15 +78,10 @@ function App() {
 
           {/* Conteúdo institucional */}
           <div className="relative mx-auto flex min-h-[480px] max-w-7xl items-end px-6 pb-10 pt-48 md:min-h-[440px] md:items-center md:py-16 lg:min-h-[480px] xl:min-h-[540px]">
-
             <div className="w-full max-w-[620px]">
-
               {/* Identificação */}
               <div className="flex items-center gap-3">
-                <span
-                  className="h-px w-10 bg-[#B78E46]"
-                  aria-hidden="true"
-                />
+                <span className="h-px w-10 bg-[#B78E46]" aria-hidden="true" />
 
                 <span className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#926E2F]">
                   Seu próximo destino
@@ -104,36 +90,26 @@ function App() {
 
               {/* Título */}
               <h1 className="mt-6 font-serif text-[clamp(2.8rem,5vw,5.5rem)] font-normal leading-[0.98] tracking-[-0.045em] text-[#0E2C45]">
-
                 <span className="block whitespace-nowrap">
-                  AKS{" "}
-                  <span className="text-[#B78E46]">
-                    Vistos
-                  </span>
+                  AKS <span className="text-[#B78E46]">Vistos</span>
                 </span>
 
                 <span className="block whitespace-nowrap">
-                  <span className="text-[#B78E46]">&</span>{" "}
-                  Viagens
+                  <span className="text-[#B78E46]">&</span> Viagens
                 </span>
-
               </h1>
 
               {/* Texto institucional */}
               <div className="mt-7 max-w-[420px] border-l border-[#B78E46] pl-5">
-
                 <p className="text-base leading-[1.8] text-[#0E2C45] md:text-lg">
-                  Seu próximo destino começa com um
-                  planejamento certo.
+                  Seu próximo destino começa com um planejamento certo.
                 </p>
 
                 <p className="mt-3 text-sm leading-[1.8] text-[#0E2C45]/70">
-                  Assessoria especializada para vistos,
-                  passaportes e autorizações eletrônicas.
+                  Assessoria especializada para vistos, passaportes e
+                  autorizações eletrônicas.
                 </p>
-
               </div>
-
             </div>
           </div>
         </div>
@@ -219,182 +195,158 @@ function App() {
           <TravelDocsExplorer />
         </div>
 
-      {/* Processo de solicitação do visto americano */}
-<section
-  className="relative overflow-hidden border-y border-[#B78E46]/20 py-14 md:py-20"
-  style={{ backgroundColor: palette.pale }}
->
-  <div className="mx-auto max-w-7xl px-6">
-
-    {/* Cabeçalho */}
-    <div className="mb-12 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
-
-      <div>
-        <div className="flex items-center gap-3">
-          <span
-            className="h-px w-9 bg-[#B78E46]"
-            aria-hidden="true"
-          />
-
-          <span className="text-[16px] font-bold uppercase tracking-[0.24em] text-[#926E2F]">
-            Entenda o processo
-          </span>
-        </div>
-
-        <h2 className="mt-4 font-serif text-3xl font-normal leading-tight text-[#0E2C45] md:text-5xl">
-          Visto americano,{" "}
-          <em className="font-normal text-[#B78E46]">
-            passo a passo.
-          </em>
-        </h2>
-      </div>
-
-      <p className="max-w-sm text-sm leading-[1.8] text-[#526473]">
-        Da preparação dos documentos à entrevista consular,
-        orientamos você em cada etapa.
-      </p>
-
-    </div>
-
-    {/* Etapas do processo */}
-    <ol className="grid list-none grid-cols-1 gap-8 p-0 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
-
-      {[
-        {
-          number: "01",
-          title: "Coleta de informações",
-          description:
-            "Identificação do perfil e organização dos documentos necessários.",
-          icon: (
-            <>
-              <rect x="5" y="4" width="14" height="17" rx="2" />
-              <rect x="9" y="2" width="6" height="4" rx="1" />
-              <path d="M9 11h6M9 15h6M9 18h4" />
-            </>
-          ),
-        },
-        {
-          number: "02",
-          title: "Formulário DS-160",
-          description:
-            "Auxílio no preenchimento e na revisão das informações.",
-          icon: (
-            <>
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12" />
-              <path d="M14 2v6h6M14 2l6 6" />
-              <path d="M8 12h5M8 16h3" />
-              <path d="m13 18 6-6 3 3-6 6-4 1z" />
-            </>
-          ),
-        },
-        {
-          number: "03",
-          title: "Taxa consular",
-          description:
-            "Orientação sobre os valores e procedimentos de pagamento.",
-          icon: (
-            <>
-              <rect x="2" y="5" width="20" height="14" rx="2" />
-              <path d="M2 10h20M6 15h4M14 15h3" />
-            </>
-          ),
-        },
-        {
-          number: "04",
-          title: "Agendamentos",
-          description:
-            "Auxílio nos agendamentos e preparação para a entrevista, quando necessária.",
-          icon: (
-            <>
-              <rect x="3" y="5" width="18" height="16" rx="2" />
-              <path d="M8 3v4M16 3v4M3 10h18" />
-              <path d="m8 15 3 3 5-5" />
-            </>
-          ),
-        },
-      ].map((step) => (
-
-        <li
-          key={step.number}
-          className="group relative"
+        {/* Processo de solicitação do visto americano */}
+        <section
+          className="relative overflow-hidden border-y border-[#B78E46]/20 py-14 md:py-20"
+          style={{ backgroundColor: palette.pale }}
         >
+          <div className="mx-auto max-w-7xl px-6">
+            {/* Cabeçalho */}
+            <div className="mb-12 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+              <div>
+                <div className="flex items-center gap-3">
+                  <span className="h-px w-9 bg-[#B78E46]" aria-hidden="true" />
 
-          {/* Ícone e linha de progressão */}
-          <div className="mb-6 flex items-center gap-4">
+                  <span className="text-[16px] font-bold uppercase tracking-[0.24em] text-[#926E2F]">
+                    Entenda o processo
+                  </span>
+                </div>
 
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-[#B78E46]/50 text-[#926E2F] transition-colors duration-300 group-hover:border-[#B78E46] group-hover:bg-[#F2EEE7]">
+                <h2 className="mt-4 font-serif text-3xl font-normal leading-tight text-[#0E2C45] md:text-5xl">
+                  Visto americano,{" "}
+                  <em className="font-normal text-[#B78E46]">passo a passo.</em>
+                </h2>
+              </div>
 
+              <p className="max-w-sm text-sm leading-[1.8] text-[#526473]">
+                Da preparação dos documentos à entrevista consular, orientamos
+                você em cada etapa.
+              </p>
+            </div>
+
+            {/* Etapas do processo */}
+            <ol className="grid list-none grid-cols-1 gap-8 p-0 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
+              {[
+                {
+                  number: "01",
+                  title: "Coleta de informações",
+                  description:
+                    "Identificação do perfil e organização dos documentos necessários.",
+                  icon: (
+                    <>
+                      <rect x="5" y="4" width="14" height="17" rx="2" />
+                      <rect x="9" y="2" width="6" height="4" rx="1" />
+                      <path d="M9 11h6M9 15h6M9 18h4" />
+                    </>
+                  ),
+                },
+                {
+                  number: "02",
+                  title: "Formulário DS-160",
+                  description:
+                    "Auxílio no preenchimento e na revisão das informações.",
+                  icon: (
+                    <>
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12" />
+                      <path d="M14 2v6h6M14 2l6 6" />
+                      <path d="M8 12h5M8 16h3" />
+                      <path d="m13 18 6-6 3 3-6 6-4 1z" />
+                    </>
+                  ),
+                },
+                {
+                  number: "03",
+                  title: "Taxa consular",
+                  description:
+                    "Orientação sobre os valores e procedimentos de pagamento.",
+                  icon: (
+                    <>
+                      <rect x="2" y="5" width="20" height="14" rx="2" />
+                      <path d="M2 10h20M6 15h4M14 15h3" />
+                    </>
+                  ),
+                },
+                {
+                  number: "04",
+                  title: "Agendamentos",
+                  description:
+                    "Auxílio nos agendamentos e preparação para a entrevista, quando necessária.",
+                  icon: (
+                    <>
+                      <rect x="3" y="5" width="18" height="16" rx="2" />
+                      <path d="M8 3v4M16 3v4M3 10h18" />
+                      <path d="m8 15 3 3 5-5" />
+                    </>
+                  ),
+                },
+              ].map((step) => (
+                <li key={step.number} className="group relative">
+                  {/* Ícone e linha de progressão */}
+                  <div className="mb-6 flex items-center gap-4">
+                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-[#B78E46]/50 text-[#926E2F] transition-colors duration-300 group-hover:border-[#B78E46] group-hover:bg-[#F2EEE7]">
+                      <svg
+                        width="25"
+                        height="25"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.4"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        {step.icon}
+                      </svg>
+                    </div>
+
+                    <span className="font-serif text-3xl text-[#B78E46]">
+                      {step.number}
+                    </span>
+
+                    {/* Linha decorativa */}
+                    <div
+                      className="relative h-px flex-1 bg-[#B78E46]/25"
+                      aria-hidden="true"
+                    >
+                      <div className="absolute inset-y-0 left-0 w-0 bg-[#B78E46] transition-all duration-500 group-hover:w-full motion-reduce:transition-none" />
+                    </div>
+                  </div>
+
+                  {/* Conteúdo */}
+                  <h3 className="text-[23px] font-bold leading-tight text-[#0E2C45]">
+                    {step.title}
+                  </h3>
+
+                  <p className="mt-3 max-w-xs text-sm leading-[1.85] font-normal">
+                    {step.description}
+                  </p>
+                </li>
+              ))}
+            </ol>
+
+            {/* Observação */}
+            <div className="mt-10 flex items-start gap-3 border-t border-[#B78E46]/20 pt-5 md:mt-12">
               <svg
-                width="25"
-                height="25"
+                width="16"
+                height="16"
                 viewBox="0 0 24 24"
                 fill="none"
-                stroke="currentColor"
-                strokeWidth="1.4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
+                stroke="#926E2F"
+                strokeWidth="1.5"
+                className="mt-0.5 shrink-0"
                 aria-hidden="true"
               >
-                {step.icon}
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 11v5M12 7.5v.5" />
               </svg>
 
+              <p className="text-xs leading-relaxed text-[#526473]">
+                Cada solicitação possui suas particularidades. A decisão final é
+                de responsabilidade da autoridade consular.
+              </p>
             </div>
-
-            <span className="font-serif text-3xl text-[#B78E46]">
-              {step.number}
-            </span>
-
-            {/* Linha decorativa */}
-            <div
-              className="relative h-px flex-1 bg-[#B78E46]/25"
-              aria-hidden="true"
-            >
-              <div className="absolute inset-y-0 left-0 w-0 bg-[#B78E46] transition-all duration-500 group-hover:w-full motion-reduce:transition-none" />
-            </div>
-
           </div>
-
-          {/* Conteúdo */}
-          <h3 className="text-[23px] font-bold leading-tight text-[#0E2C45]">
-            {step.title}
-          </h3>
-
-          <p className="mt-3 max-w-xs text-sm leading-[1.85] font-normal">
-            {step.description}
-          </p>
-
-        </li>
-
-      ))}
-
-    </ol>
-
-    {/* Observação */}
-    <div className="mt-10 flex items-start gap-3 border-t border-[#B78E46]/20 pt-5 md:mt-12">
-
-      <svg
-        width="16"
-        height="16"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="#926E2F"
-        strokeWidth="1.5"
-        className="mt-0.5 shrink-0"
-        aria-hidden="true"
-      >
-        <circle cx="12" cy="12" r="9" />
-        <path d="M12 11v5M12 7.5v.5" />
-      </svg>
-
-      <p className="text-xs leading-relaxed text-[#526473]">
-        Cada solicitação possui suas particularidades.
-        A decisão final é de responsabilidade da autoridade consular.
-      </p>
-
-    </div>
-
-  </div>
-</section>
+        </section>
       </section>
 
       {/* Serviços de vistos e passaportes */}
