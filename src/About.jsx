@@ -1,10 +1,7 @@
 import React, { useEffect } from "react";
 import Navbar from "./assets/navbar";
 import Footer from "./assets/footer";
-
-// Use a fotografia original da página Sobre nós.
-// Coloque o arquivo em public/images/andreia-sampaio.jpg ou ajuste este caminho.
-const founderPhoto = "/images/andreia-sampaio.jpg";
+import founderPhoto from "./assets/images/Andreia.jpeg";
 
 const palette = {
   navy: "#0E2C45",
@@ -113,7 +110,10 @@ export default function About() {
                   tranquilos.
                 </p>
 
-                <div className="mt-8 h-px w-14 bg-[#B78E46]" aria-hidden="true" />
+                <div
+                  className="mt-8 h-px w-14 bg-[#B78E46]"
+                  aria-hidden="true"
+                />
 
                 <div className="mt-8 max-w-[620px]">
                   <h2 className="font-serif text-2xl font-normal leading-tight text-[#0E2C45] md:text-3xl">
@@ -125,12 +125,12 @@ export default function About() {
                       A trajetória de Andreia K. Sampaio, fundadora da AKS,
                       ganhou um novo significado quando enfrentou os desafios de
                       solicitar o visto americano. Após uma primeira negativa,
-                      dedicou-se a estudar o processo, preparar-se e realizar uma
-                      nova solicitação, que foi aprovada.
+                      dedicou-se a estudar o processo, preparar-se e realizar
+                      uma nova solicitação, que foi aprovada.
                     </p>
                     <p>
-                      Essa vivência despertou o interesse pela especialização
-                      em assessoria para vistos consulares e passaportes
+                      Essa vivência despertou o interesse pela especialização em
+                      assessoria para vistos consulares e passaportes
                       brasileiros, unindo conhecimento, experiência pessoal e
                       paixão pelo turismo.
                     </p>
@@ -158,7 +158,10 @@ export default function About() {
                 </div>
                 <figcaption className="border-b border-[#B78E46]/30 py-5 md:py-6">
                   <div className="flex items-start gap-4">
-                    <span className="mt-1 h-11 w-0.5 shrink-0 bg-[#B78E46]" aria-hidden="true" />
+                    <span
+                      className="mt-1 h-11 w-0.5 shrink-0 bg-[#B78E46]"
+                      aria-hidden="true"
+                    />
                     <div>
                       <p className="font-serif text-2xl leading-tight text-[#0E2C45] md:text-3xl">
                         Andreia K. Sampaio
@@ -195,14 +198,17 @@ export default function About() {
                 </h2>
               </div>
               <p className="max-w-md text-sm leading-[1.85] text-[#526473] lg:justify-self-end">
-                Acreditamos que um atendimento de qualidade começa pela confiança
-                e pelo cuidado com cada pessoa.
+                Acreditamos que um atendimento de qualidade começa pela
+                confiança e pelo cuidado com cada pessoa.
               </p>
             </div>
 
             <div className="grid gap-8 md:grid-cols-3 md:gap-8 lg:gap-12">
               {values.map((value) => (
-                <div key={value.title} className="group border-t border-[#B78E46]/35 pt-6">
+                <div
+                  key={value.title}
+                  className="group border-t border-[#B78E46]/35 pt-6"
+                >
                   <svg
                     viewBox="0 0 24 24"
                     width="30"
@@ -233,9 +239,13 @@ export default function About() {
         <section className="px-6 py-14 text-center md:py-20">
           <div className="mx-auto max-w-3xl">
             <p className="font-serif text-2xl italic leading-[1.3] text-[#0E2C45] md:text-4xl">
-              Porque acreditamos que uma grande viagem começa muito antes do embarque.
+              Porque acreditamos que uma grande viagem começa muito antes do
+              embarque.
             </p>
-            <div className="mx-auto mt-6 h-px w-12 bg-[#B78E46]" aria-hidden="true" />
+            <div
+              className="mx-auto mt-6 h-px w-12 bg-[#B78E46]"
+              aria-hidden="true"
+            />
             <p className="mt-5 text-[11px] font-bold uppercase tracking-[0.24em] text-[#926E2F]">
               AKS Vistos e Viagens
             </p>
