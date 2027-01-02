@@ -247,7 +247,7 @@ export const displayName = (item) =>
 
 /* ---------- WhatsApp ---------- */
 
-export const WHATSAPP_NUMBER = "5511957700305";
+export const WHATSAPP_NUMBER = "5511925070305";
 
 /**
  * Abre a conversa com a empresa em outra aba, já com o texto inicial

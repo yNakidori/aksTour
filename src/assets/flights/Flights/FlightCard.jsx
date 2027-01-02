@@ -6,9 +6,9 @@ export const FlightCard = ({
   currency,
   airlineName,
 }) => {
-  const phoneNumber = "5511957700305";
+  const phoneNumber = "5511925070305";
   const message = encodeURIComponent(
-    `Olá! Gostaria de saber mais sobre o voo ${id} da ${airlineName}.`
+    `Olá! Gostaria de saber mais sobre o voo ${id} da ${airlineName}.`,
   );
   const whatsappLink = `https://wa.me/${phoneNumber}?text=${message}`;
 

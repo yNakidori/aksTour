@@ -83,7 +83,7 @@ function App() {
               <div className="flex items-center gap-3">
                 <span className="h-px w-10 bg-[#B78E46]" aria-hidden="true" />
 
-                <span className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#926E2F]">
+                <span className="text-[18px] font-bold uppercase tracking-[0.24em] text-[#926E2F]">
                   Seu próximo destino
                 </span>
               </div>
