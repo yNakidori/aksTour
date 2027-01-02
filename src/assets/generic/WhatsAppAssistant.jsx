@@ -143,7 +143,7 @@ const defaultGetBotReply = (message) => {
 
 const WhatsAppAssistant = forwardRef(function WhatsAppAssistant(
   {
-    whatsappNumber = "5511957700305",
+    whatsappNumber = "5511925070305",
     introMessage = defaultIntroMessage,
     quickQuestions = defaultQuickQuestions,
     getBotReply = defaultGetBotReply,

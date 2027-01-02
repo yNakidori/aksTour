@@ -18,7 +18,7 @@ const palette = {
   subtle: "#E6F0EC",
 };
 
-const whatsappNumber = "5511957700305";
+const whatsappNumber = "5511925070305";
 
 const CruiseCard = () => {
   const cruises = [

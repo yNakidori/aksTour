@@ -11,7 +11,7 @@ const palette = {
 };
 
 const WEB3FORMS_ACCESS_KEY = "f9b4cdf4-0581-4f62-bc77-4a8a1692e09c";
-const WHATSAPP_NUMBER = "5511957700305";
+const WHATSAPP_NUMBER = "5511925070305";
 const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Olá! Gostaria de conversar com a equipe da AKS Tur sobre uma viagem.")}`;
 
 function ArrowIcon({ diagonal = false, className = "w-4 h-4" }) {

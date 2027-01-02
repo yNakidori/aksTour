@@ -66,7 +66,7 @@ const BusRouteCard = ({ isAdmin = false }) => {
   };
 
   const handleWhatsAppClick = (routeName) => {
-    const whatsappNumber = "5511957700305";
+    const whatsappNumber = "5511925070305";
     const message = `Olá! Gostaria de conhecer essa oferta para ${routeName}`;
     const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
       message,
